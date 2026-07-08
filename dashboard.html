@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>The 18 Playbook | Operating Dashboard — one8 × Agilitas</title>
+<meta name="description" content="Live scenario dashboard for the one8 World × Agilitas strategy case: cash runway against capital raised, revenue bridge, sensitivity grid, unit economics and the six proof gates."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --night:#14100A; --night2:#1E1912; --panel:#181309; --hair:#3A3225; --hair2:#2C2619;
+  --text:#F1EBDD; --muted:#A79C86; --dim:#8D8168;
+  --crimson:#A6192E; --crimson-soft:#E86A7C; --crimson-mid:#D9505F;
+  --green:#7FBF97; --green-deep:#2F5B41; --ochre:#D8B05E;
+  --display:'Archivo',system-ui,sans-serif; --body:'Newsreader',Georgia,serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{background:var(--night);color:var(--text);font-family:var(--body);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:var(--crimson);color:#FFF6EE}
+a{color:var(--crimson-soft);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#F2929F}
+:focus-visible{outline:2px solid var(--crimson-soft);outline-offset:3px;border-radius:2px}
+.wrap{width:min(var(--max),calc(100% - 44px));margin:0 auto}
+
+.seam{height:10px;background:var(--crimson);position:relative;overflow:hidden}
+.seam::before,.seam::after{content:"";position:absolute;left:0;right:0;height:0;border-top:2px dashed rgba(20,16,10,.55)}
+.seam::before{top:2px}.seam::after{bottom:2px}
+
+.topbar{position:sticky;top:0;z-index:50;background:rgba(20,16,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--hair)}
+.topbar-in{display:flex;align-items:center;gap:16px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.brand svg{width:30px;height:30px}
+.brand b{font-family:var(--display);font-weight:900;font-size:14.5px;letter-spacing:.06em;text-transform:uppercase;line-height:1}
+.brand span{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;margin-top:3px}
+.back{margin-left:auto;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:8px 12px;border:1px solid var(--hair);border-radius:3px;white-space:nowrap}
+.back:hover{color:var(--crimson-soft);border-color:var(--crimson)}
+
+.head{padding:52px 0 8px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--crimson-soft);display:flex;align-items:center;gap:12px}
+.kicker::after{content:"";flex:1;height:1px;background:var(--hair);max-width:120px}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(34px,5vw,58px);line-height:1;text-transform:uppercase;letter-spacing:-.015em;margin-top:14px}
+h1 .red{color:var(--crimson-soft)}
+.sub{margin-top:16px;font-size:17.5px;color:var(--muted);max-width:74ch}
+.statusline{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 22px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.statusline b{color:var(--text);font-weight:500}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px;vertical-align:1px}
+
+.controls{position:sticky;top:57px;z-index:40;background:rgba(20,16,10,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--hair);padding:14px 0}
+.controls .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.controls .lab{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.scenario{display:inline-flex;border:1.5px solid var(--hair);border-radius:4px;overflow:hidden}
+.scenario button{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;padding:10px 24px;background:transparent;border:0;color:var(--muted);cursor:pointer}
+.scenario button+button{border-left:1.5px solid var(--hair)}
+.scenario button.active{background:var(--crimson);color:#FFF6EE}
+.scenario button:hover:not(.active){color:var(--text)}
+.scnote{font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:.04em;max-width:52ch;line-height:1.7}
+
+section{padding:44px 0 8px}
+.panel{background:var(--night2);border:1.5px solid var(--hair);margin:0 0 26px}
+.panel-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;padding:12px 20px;border-bottom:1.5px solid var(--hair)}
+.panel-bar b{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--crimson-soft);font-weight:600}
+.panel-bar span{font-family:var(--display);font-weight:700;font-size:15px;color:var(--text)}
+.panel-body{padding:22px 20px}
+.panel-note{padding:12px 20px 15px;border-top:1px solid var(--hair2);font-family:var(--mono);font-size:10.5px;line-height:1.8;letter-spacing:.03em;color:var(--dim)}
+.chart-box{position:relative;height:340px}
+@media(max-width:700px){.chart-box{height:280px}}
+
+.cockpit{display:grid;grid-template-columns:repeat(6,1fr);border:1.5px solid var(--hair);background:var(--night2);margin-bottom:26px}
+.kpi{padding:20px 18px 16px;border-right:1px solid var(--hair2);min-width:0}
+.kpi:last-child{border-right:0}
+.kpi .v{font-family:var(--display);font-weight:900;font-size:clamp(22px,2.3vw,30px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.kpi .v.red{color:var(--crimson-soft)}.kpi .v.green{color:var(--green)}.kpi .v.ochre{color:var(--ochre)}
+.kpi .l{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:9px;line-height:1.65}
+
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.g2 .panel{margin:0}
+
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);text-align:left;padding:9px 10px;border-bottom:1.5px solid var(--hair);font-weight:500}
+td{padding:10px;border-bottom:1px solid var(--hair2);vertical-align:top;color:var(--muted);line-height:1.5}
+td b{color:var(--text);font-weight:600}
+tr:last-child td{border-bottom:0}
+td.num{font-family:var(--mono);font-size:12.5px;white-space:nowrap;color:var(--text)}
+th.num,td.r{text-align:right}
+.pill{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:2px;border:1px solid var(--hair);color:var(--ochre);background:rgba(216,176,94,.07);white-space:nowrap}
+
+.heat{overflow-x:auto}
+.heat table{min-width:560px}
+.heat td,.heat th{padding:0;border:1px solid var(--hair2);text-align:center;font-family:var(--mono);font-size:11.5px}
+.heat th{padding:8px 6px;background:var(--panel)}
+.heat td{color:#14100A;font-weight:500;height:38px;vertical-align:middle}
+.heat td.base{outline:2.5px solid var(--text);outline-offset:-2.5px;font-weight:700}
+.heat .axis{color:var(--dim);background:var(--night2);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase}
+
+.map-note{font-family:var(--mono);font-size:10.5px;color:var(--dim);line-height:1.8;letter-spacing:.03em}
+footer{border-top:1.5px solid var(--hair);margin-top:56px;padding:38px 0 56px}
+footer p{font-size:14px;color:var(--dim);max-width:78ch;line-height:1.75}
+.footlinks{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:11px 16px;border:1.5px solid var(--hair);color:var(--text);text-decoration:none;border-radius:3px}
+.btn:hover{border-color:var(--crimson);color:var(--crimson-soft)}
+.btn.solid{background:var(--crimson);border-color:var(--crimson);color:#FFF6EE}
+.btn.solid:hover{background:#7C0F21;color:#FFF6EE}
+
+@media(max-width:960px){
+  .cockpit{grid-template-columns:repeat(3,1fr)}
+  .kpi:nth-child(3n){border-right:0}
+  .kpi{border-bottom:1px solid var(--hair2)}
+  .g2{grid-template-columns:1fr}
+}
+@media(max-width:560px){.cockpit{grid-template-columns:repeat(2,1fr)}
+  .kpi:nth-child(3n){border-right:1px solid var(--hair2)}
+  .kpi:nth-child(2n){border-right:0}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html" aria-label="Back to the case">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="#A6192E"/>
+        <path d="M11 6 C 24 16, 24 24, 11 34" stroke="#FAF8F2" stroke-width="1.6" fill="none" stroke-dasharray="3 3"/>
+        <path d="M29 6 C 16 16, 16 24, 29 34" stroke="#FAF8F2" stroke-width="1.6" fill="none" stroke-dasharray="3 3"/>
+      </svg>
+      <div><b>The 18 Playbook</b><span>operating dashboard</span></div>
+    </a>
+    <a class="back" href="index.html">&#8592; Back to the case</a>
+  </div>
+</header>
+<div class="seam" aria-hidden="true"></div>
+
+<div class="head">
+  <div class="wrap">
+    <p class="kicker">Companion instrument &middot; same scenario library as the case</p>
+    <h1>The one8 <span class="red">operating room</span></h1>
+    <p class="sub">The case argues that one8's binding constraint has moved from awareness to execution. This page is what that argument looks like as an instrument panel: the cash runway against capital actually raised, the two levers the model turns on, the unit economics of one customer, and the six gates that should pace every scaling decision.</p>
+    <div class="statusline">
+      <span><span class="dot"></span>Data as of <b>02 Jul 2026</b></span>
+      <span>Scenario: <b id="stName">BASE</b></span>
+      <span>Library: <b>identical to the site, model and deck</b></span>
+      <span>Forecasts: <b>author's estimates</b></span>
+    </div>
+  </div>
+</div>
+
+<div class="controls">
+  <div class="wrap">
+    <span class="lab">Scenario</span>
+    <div class="scenario" role="tablist" aria-label="Scenario selector">
+      <button type="button" role="tab" data-sc="bear" aria-selected="false">Bear</button>
+      <button type="button" role="tab" data-sc="base" class="active" aria-selected="true">Base</button>
+      <button type="button" role="tab" data-sc="bull" aria-selected="false">Bull</button>
+    </div>
+    <span class="scnote" id="scNote"></span>
+  </div>
+</div>
+
+<main>
+
+<section aria-label="Cockpit">
+  <div class="wrap">
+    <div class="cockpit" role="table" aria-label="Headline KPIs for the selected scenario">
+      <div class="kpi"><div class="v red" id="kRev">&#8377;2,100 Cr</div><div class="l">FY31 revenue, retail value</div></div>
+      <div class="kpi"><div class="v" id="kBE">FY30</div><div class="l">EBITDA breakeven</div></div>
+      <div class="kpi"><div class="v green" id="kCust">4.5M</div><div class="l">Active customers, FY31</div></div>
+      <div class="kpi"><div class="v ochre" id="kPeak">&#8377;550 Cr</div><div class="l">Peak funding need (derived)</div></div>
+      <div class="kpi"><div class="v" id="kRep">40%</div><div class="l">180-day repeat, FY31 target</div></div>
+      <div class="kpi"><div class="v green" id="kLtv">3.7x</div><div class="l">LTV / CAC by FY31</div></div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Cash and revenue">
+  <div class="wrap g2">
+    <div class="panel">
+      <div class="panel-bar"><b>Panel 01</b><span>Cash runway vs capital raised</span></div>
+      <div class="panel-body"><div class="chart-box"><canvas id="chRunway" aria-label="Line chart of cumulative cash against disclosed funding"></canvas></div></div>
+      <div class="panel-note" id="runNote"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-bar"><b>Panel 02</b><span>Revenue bridge, FY27 &#8594; FY31</span></div>
+      <div class="panel-body"><div class="chart-box"><canvas id="chBridge" aria-label="Waterfall chart of revenue growth by year"></canvas></div></div>
+      <div class="panel-note">Floating bars are the year-on-year additions. The bridge is category-built underneath: cricket performance anchors credibility while training and lifestyle carry volume; women's and yoga scale from FY28.</div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Mix and unit economics">
+  <div class="wrap g2">
+    <div class="panel">
+      <div class="panel-bar"><b>Panel 03</b><span>Category mix evolution, % of revenue</span></div>
+      <div class="panel-body"><div class="chart-box"><canvas id="chMix" aria-label="Stacked bar chart of category mix by year"></canvas></div></div>
+      <div class="panel-note">The strategic tripwire: the moment lifestyle leads outright, one8 rejoins the celebrity-merch category it just escaped. Watch the crimson band hold its share.</div>
+    </div>
+    <div class="panel">
+      <div class="panel-bar"><b>Panel 04</b><span>The economics of one customer</span></div>
+      <div class="panel-body">
+        <table aria-label="Unit economics FY27 versus FY31">
+          <thead><tr><th>Metric</th><th class="num">FY27</th><th class="num">FY31</th></tr></thead>
+          <tbody>
+            <tr><td><b>Blended AOV</b></td><td class="num r" id="uA27"></td><td class="num r" id="uA31"></td></tr>
+            <tr><td><b>Contribution per order</b> (after fulfilment)</td><td class="num r" id="uC27"></td><td class="num r" id="uC31"></td></tr>
+            <tr><td><b>CAC</b> (paid marketing / new customers)</td><td class="num r" id="uCac27"></td><td class="num r" id="uCac31"></td></tr>
+            <tr><td><b>CAC payback</b></td><td class="num r" id="uPay27"></td><td class="num r" id="uPay31"></td></tr>
+            <tr><td><b>3-year LTV</b> (repeat-decayed)</td><td class="num r" id="uLtv27"></td><td class="num r" id="uLtv31"></td></tr>
+            <tr><td><b>LTV / CAC</b></td><td class="num r" id="uR27"></td><td class="num r" id="uR31"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="panel-note">The trajectory, not any single year, is the investment case: marketing intensity falls as repeat purchase and the membership motion compound. LTV is deliberately conservative; no referral effects, no resale halo.</div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Sensitivity">
+  <div class="wrap">
+    <div class="panel">
+      <div class="panel-bar"><b>Panel 05</b><span>Sensitivity: FY31 revenue (&#8377; Cr), repeat rate &#215; AOV &middot; base case</span></div>
+      <div class="panel-body heat"><table id="heat" aria-label="Two-way sensitivity grid of FY31 revenue"></table></div>
+      <div class="panel-note">Anchored to the base cohort engine, so it holds still while you flip scenarios. Read: revenue moves roughly twice as fast on repeat rate as on price. Pricing can wobble; repeat purchase cannot. The outlined cell reproduces the published &#8377;2,100 Cr.</div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Gates and positioning">
+  <div class="wrap g2">
+    <div class="panel">
+      <div class="panel-bar"><b>Panel 06</b><span>Proof-gate tracker</span></div>
+      <div class="panel-body">
+        <table aria-label="Six proof gates with thresholds and status">
+          <thead><tr><th>Gate</th><th class="num">Threshold</th><th>Unlocks</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><b>On-time shipment</b></td><td class="num r">&#8805; 95%</td><td>Next hype drop</td><td><span class="pill">Awaiting first read</span></td></tr>
+            <tr><td><b>Exchange close time</b></td><td class="num r">&lt; 72 hrs</td><td>Marketplace listings</td><td><span class="pill">Awaiting first read</span></td></tr>
+            <tr><td><b>Footwear return rate</b></td><td class="num r">&#8804; 12%</td><td>Inventory scale-up</td><td><span class="pill">Awaiting first read</span></td></tr>
+            <tr><td><b>180-day repeat purchase</b></td><td class="num r">&#8805; 22%</td><td>Store expansion</td><td><span class="pill">Reads from Dec 2026</span></td></tr>
+            <tr><td><b>Hero-line markdown</b></td><td class="num r">0%</td><td>Retro rights, years out</td><td><span class="pill">Holding &middot; watch sales</span></td></tr>
+            <tr><td><b>Premiere-attendee NPS</b></td><td class="num r">Positive</td><td>Next large-format event</td><td><span class="pill">Survey window open</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="panel-note">Built as a monitoring instrument on public signals: delivery chatter, review velocity, restock behaviour, listed prices. First full read expected with the second drop. Gates are the author's proposal.</div>
+    </div>
+    <div class="panel">
+      <div class="panel-bar"><b>Panel 07</b><span>Positioning map: where one8 is trying to stand</span></div>
+      <div class="panel-body">
+        <svg viewBox="0 0 560 430" role="img" aria-label="Positioning map of Indian sportswear brands by price and performance focus" style="width:100%;height:auto">
+          <rect x="290" y="30" width="240" height="170" fill="rgba(166,25,46,.10)"/>
+          <rect x="60" y="30" width="470" height="340" fill="none" stroke="#3A3225" stroke-width="1.5"/>
+          <line x1="295" y1="30" x2="295" y2="370" stroke="#2C2619" stroke-width="1"/>
+          <line x1="60" y1="200" x2="530" y2="200" stroke="#2C2619" stroke-width="1"/>
+          <text x="34" y="120" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1.5" fill="#8D8168" transform="rotate(-90 34 120)">PERFORMANCE</text>
+          <text x="34" y="330" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1.5" fill="#8D8168" transform="rotate(-90 34 330)">LIFESTYLE</text>
+          <text x="66" y="392" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1.5" fill="#8D8168">MASS PRICE</text>
+          <text x="440" y="392" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1.5" fill="#8D8168">PREMIUM PRICE</text>
+          <text x="300" y="48" font-family="IBM Plex Mono, monospace" font-size="8.5" letter-spacing="1" fill="#E86A7C">TARGET: PREMIUM PERFORMANCE, CRICKET-NATIVE</text>
+          <g font-family="Archivo, sans-serif" font-weight="700" font-size="11.5" fill="#F1EBDD">
+            <circle cx="150" cy="115" r="6" fill="#8D8168"/><text x="162" y="119">Decathlon</text>
+            <circle cx="120" cy="175" r="6" fill="#8D8168"/><text x="132" y="179">Campus</text>
+            <circle cx="98"  cy="205" r="6" fill="#8D8168"/><text x="110" y="209">Technosport</text>
+            <circle cx="185" cy="285" r="6" fill="#8D8168"/><text x="197" y="289">HRX</text>
+            <circle cx="160" cy="330" r="6" fill="#8D8168"/><text x="172" y="334">Wrogn</text>
+            <circle cx="380" cy="130" r="6" fill="#8D8168"/><text x="392" y="134">Puma</text>
+            <circle cx="410" cy="112" r="6" fill="#8D8168"/><text x="422" y="116">adidas</text>
+            <circle cx="440" cy="92"  r="6" fill="#8D8168"/><text x="452" y="96">Nike</text>
+            <circle cx="472" cy="245" r="6" fill="none" stroke="#D8B05E" stroke-width="2"/><text x="452" y="270" fill="#D8B05E" font-size="10.5">Lululemon (entering)</text>
+            <circle cx="452" cy="62" r="9" fill="#A6192E"/><text x="466" y="66" fill="#E86A7C">one8</text>
+            <circle cx="340" cy="152" r="6" fill="none" stroke="#8D8168" stroke-width="2"/><text x="352" y="156" fill="#A79C86" font-size="10.5">TEN &#215; YOU (new)</text>
+          </g>
+        </svg>
+      </div>
+      <div class="panel-note">Positions are the author's judgment from price ladders and category focus, not market-share data. The shaded quadrant is the thin band the case argues is winnable: above Campus on price, native to cricket in a way global brands are not. Tendulkar's TEN &#215; YOU entering the athlete-founder lane is the clearest sign the window will not stay open.</div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Method">
+  <div class="wrap">
+    <div class="panel">
+      <div class="panel-bar"><b>Method</b><span>Same numbers, four formats</span></div>
+      <div class="panel-body">
+        <p style="color:var(--muted);max-width:80ch">Every figure on this page derives from the scenario library published in the case: revenue built as customers &#215; blended AOV &#215; frequency by category; cash flow as EBITDA less capex less the working-capital build; unit economics from contribution per order and the repeat rate. The Excel model computes the same quantities with 498 live formulas, the deck presents them, and the memo compresses them. If a number here disagrees with any of those, that is a bug; the source of truth is the Assumptions sheet of the model.</p>
+      </div>
+      <div class="panel-note">Independent, unaffiliated case study for portfolio purposes. Facts trace to the numbered sources in the case's source room. Not investment advice.</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="kicker" style="margin-bottom:14px">The data room</p>
+    <p>This dashboard is one of five linked deliverables built from a single scenario library. Open the others below, or return to the written case for the argument behind the instruments.</p>
+    <div class="footlinks">
+      <a class="btn solid" href="index.html">Read the case</a>
+      <a class="btn" href="assets/one8-financial-model.xlsx" download>Excel model</a>
+      <a class="btn" href="assets/one8-board-deck.pptx" download>Board deck</a>
+      <a class="btn" href="assets/one8-executive-memo.pdf">Executive memo</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var YEARS=["FY27","FY28","FY29","FY30","FY31"];
+var SC={
+ bear:{cr:[70,110,150,185,220],tr:[60,105,160,215,270],ls:[80,140,210,280,350],wy:[30,60,100,150,210],
+   eb:[-0.34,-0.22,-0.13,-0.06,-0.01],cust:[0.55,2.6],aov:[2450,2600],rep:[0.15,0.28],gm:[0.48,0.51],mkt:[0.30,0.20],
+   wc:0.28,capex:18,ful:200,be:"FY31+",
+   note:"Bear: hype fades, fit issues lift returns, the second launch stumbles, the store plan gets cut. Still a real business; the global story stalls."},
+ base:{cr:[110,190,280,380,480],tr:[90,180,300,430,560],ls:[120,230,360,500,640],wy:[45,110,210,320,420],
+   eb:[-0.28,-0.15,-0.06,0.01,0.07],cust:[0.7,4.5],aov:[2550,2800],rep:[0.18,0.40],gm:[0.50,0.54],mkt:[0.28,0.15],
+   wc:0.14,capex:15,ful:180,be:"FY30",
+   note:"Base: reviews hold at premium prices, membership drives repeat to ~40%, Sportsyard converts trial. Roughly Campus's scale plus 20%, in five years."},
+ bull:{cr:[150,280,430,600,760],tr:[130,270,470,690,900],ls:[160,320,520,740,940],wy:[70,180,350,560,800],
+   eb:[-0.22,-0.09,0.02,0.08,0.12],cust:[0.9,6.8],aov:[2650,3000],rep:[0.21,0.46],gm:[0.52,0.56],mkt:[0.25,0.12],
+   wc:0.13,capex:15,ful:170,be:"FY29",
+   note:"Bull: Cover Drive wins national academy trust, diaspora demand ignites, a roster athlete breaks out. Supply is not the constraint; discipline is."}
+};
+var RAISED=765;
+function lin(a,b,n){var o=[];for(var i=0;i<n;i++)o.push(a+(b-a)*i/(n-1));return o}
+function geo(a,b,n){var o=[],r=Math.pow(b/a,1/(n-1));for(var i=0;i<n;i++)o.push(a*Math.pow(r,i));return o}
+function derive(d){
+  var tot=YEARS.map(function(_,i){return d.cr[i]+d.tr[i]+d.ls[i]+d.wy[i]});
+  var eb=tot.map(function(t,i){return t*d.eb[i]});
+  var wcb=tot.map(function(t){return t*d.wc});
+  var dwc=wcb.map(function(w,i){return i?w-wcb[i-1]:w});
+  var cash=eb.map(function(e,i){return e-d.capex-dwc[i]});
+  var cum=[],run=0;cash.forEach(function(c){run+=c;cum.push(run)});
+  var peak=-Math.min.apply(null,cum);
+  var cust=geo(d.cust[0],d.cust[1],5), aov=lin(d.aov[0],d.aov[1],5),
+      rep=lin(d.rep[0],d.rep[1],5), gm=lin(d.gm[0],d.gm[1],5), mkt=lin(d.mkt[0],d.mkt[1],5);
+  function unit(i){
+    var orders=tot[i]*10/cust[i]/aov[i];
+    var contrib=aov[i]*gm[i]-d.ful;
+    var ann=contrib*orders;
+    var neu=i===0?cust[0]:cust[i]-rep[i]*cust[i-1];
+    var cac=tot[i]*mkt[i]*10/neu;
+    var ltv=ann*(1+rep[i]+rep[i]*rep[i]);
+    return {contrib:contrib,cac:cac,pay:cac/ann,ltv:ltv,ratio:ltv/cac};
+  }
+  return {tot:tot,cum:cum,peak:peak,cust:cust,aov:aov,rep:rep,u27:unit(0),u31:unit(4)};
+}
+var fmt=function(n){return "\u20B9"+Math.round(n).toLocaleString("en-IN")};
+var C={hair:"#3A3225",dim:"#8D8168",text:"#F1EBDD",crim:"#D9505F",crimSoft:"#E86A7C",green:"#7FBF97",ochre:"#D8B05E",gd:"#2F5B41"};
+if(typeof Chart!=="undefined"){Chart.defaults.font.family="'IBM Plex Mono', monospace";Chart.defaults.font.size=10.5;Chart.defaults.color=C.dim;}
+var chRun=null,chBr=null,chMix=null;
+
+function draw(scKey){
+  var d=SC[scKey], v=derive(d);
+  document.getElementById("stName").textContent=scKey.toUpperCase();
+  document.getElementById("scNote").textContent=d.note;
+  document.getElementById("kRev").textContent=fmt(v.tot[4])+" Cr";
+  document.getElementById("kBE").textContent=d.be;
+  document.getElementById("kCust").textContent=d.cust[1].toFixed(1)+"M";
+  document.getElementById("kPeak").textContent=fmt(v.peak)+" Cr";
+  document.getElementById("kRep").textContent=Math.round(d.rep[1]*100)+"%";
+  document.getElementById("kLtv").textContent=v.u31.ratio.toFixed(1)+"x";
+  document.getElementById("uA27").textContent=fmt(v.aov[0]);document.getElementById("uA31").textContent=fmt(v.aov[4]);
+  document.getElementById("uC27").textContent=fmt(v.u27.contrib);document.getElementById("uC31").textContent=fmt(v.u31.contrib);
+  document.getElementById("uCac27").textContent=fmt(v.u27.cac);document.getElementById("uCac31").textContent=fmt(v.u31.cac);
+  document.getElementById("uPay27").textContent=v.u27.pay.toFixed(2)+" yr";document.getElementById("uPay31").textContent=v.u31.pay.toFixed(2)+" yr";
+  document.getElementById("uLtv27").textContent=fmt(v.u27.ltv);document.getElementById("uLtv31").textContent=fmt(v.u31.ltv);
+  document.getElementById("uR27").textContent=v.u27.ratio.toFixed(1)+"x";document.getElementById("uR31").textContent=v.u31.ratio.toFixed(1)+"x";
+  document.getElementById("runNote").textContent=
+    "Cumulative operating cash (EBITDA less capex less working-capital build) bottoms at \u2212"+fmt(v.peak)+
+    " Cr against \u20B9765 Cr disclosed capital. "+(v.peak<RAISED?
+    "Funded through the trough on this path, with roughly "+fmt(RAISED-v.peak)+" Cr of headroom and little room for a second stumble.":
+    "This path outruns disclosed capital; the board agenda becomes cash protection.");
+
+  var runCtx=document.getElementById("chRunway");
+  if(chRun)chRun.destroy();
+  chRun=new Chart(runCtx,{type:"line",data:{labels:YEARS,datasets:[
+    {label:"Cumulative cash",data:v.cum,borderColor:C.crim,backgroundColor:"rgba(217,80,95,.14)",fill:true,tension:.35,pointRadius:4,borderWidth:3},
+    {label:"Capital raised (\u2212\u20B9765 Cr line)",data:[-RAISED,-RAISED,-RAISED,-RAISED,-RAISED],borderColor:C.ochre,borderDash:[6,6],pointRadius:0,borderWidth:1.5}
+  ]},options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:"bottom",labels:{color:C.dim,boxWidth:12,boxHeight:12,padding:14}},
+      tooltip:{callbacks:{label:function(c){return c.dataset.label+": "+fmt(c.parsed.y)+" Cr"}}}},
+    scales:{x:{grid:{display:false},ticks:{color:C.dim}},
+      y:{grid:{color:"#2C2619"},ticks:{color:C.dim,callback:function(x){return fmt(x)}},title:{display:true,text:"\u20B9 crore",color:C.dim}}}}});
+
+  var brCtx=document.getElementById("chBridge");
+  if(chBr)chBr.destroy();
+  var t=v.tot;
+  chBr=new Chart(brCtx,{type:"bar",data:{labels:["FY27","+FY28","+FY29","+FY30","FY31"],datasets:[{
+    data:[[0,t[0]],[t[0],t[1]],[t[1],t[2]],[t[2],t[3]],[0,t[4]]],
+    backgroundColor:["#8D8168",C.gd,C.gd,C.gd,C.crim],borderRadius:2,maxBarThickness:58}]},
+   options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},
+     tooltip:{callbacks:{label:function(c){var a=c.raw;return (c.dataIndex===0||c.dataIndex===4)?fmt(a[1])+" Cr":"+"+fmt(a[1]-a[0])+" Cr"}}}},
+    scales:{x:{grid:{display:false},ticks:{color:C.dim}},
+      y:{grid:{color:"#2C2619"},ticks:{color:C.dim,callback:function(x){return fmt(x)}},title:{display:true,text:"\u20B9 crore",color:C.dim}}}}});
+
+  var mixCtx=document.getElementById("chMix");
+  if(chMix)chMix.destroy();
+  function pct(arr){return arr.map(function(x,i){return 100*x/v.tot[i]})}
+  chMix=new Chart(mixCtx,{type:"bar",data:{labels:YEARS,datasets:[
+    {label:"Cricket performance",data:pct(d.cr),backgroundColor:C.crim,stack:"m",maxBarThickness:58},
+    {label:"Training",data:pct(d.tr),backgroundColor:C.green,stack:"m",maxBarThickness:58},
+    {label:"Lifestyle",data:pct(d.ls),backgroundColor:"#8D8168",stack:"m",maxBarThickness:58},
+    {label:"Women's + Yoga",data:pct(d.wy),backgroundColor:C.ochre,stack:"m",maxBarThickness:58}
+  ]},options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:"bottom",labels:{color:C.dim,boxWidth:12,boxHeight:12,padding:14}},
+      tooltip:{callbacks:{label:function(c){return c.dataset.label+": "+c.parsed.y.toFixed(0)+"%"}}}},
+    scales:{x:{stacked:true,grid:{display:false},ticks:{color:C.dim}},
+      y:{stacked:true,max:100,grid:{color:"#2C2619"},ticks:{color:C.dim,callback:function(x){return x+"%"}}}}}});
+
+  document.querySelectorAll(".scenario button").forEach(function(b){
+    var on=b.getAttribute("data-sc")===scKey;
+    b.classList.toggle("active",on); b.setAttribute("aria-selected",on?"true":"false");
+  });
+}
+
+/* sensitivity heatmap: base-anchored, static */
+(function(){
+  var base=SC.base, aovs=[2500,2600,2700,2800,2900,3000,3100], reps=[0.28,0.32,0.36,0.40,0.44,0.48,0.52];
+  var N=base.cust[1]/(1+0.4+Math.pow(0.4,2)+Math.pow(0.4,3)+Math.pow(0.4,4));
+  var tot31=base.cr[4]+base.tr[4]+base.ls[4]+base.wy[4];
+  var orders=tot31*10/base.cust[1]/base.aov[1];
+  var vals=[],min=1e9,max=0;
+  reps.forEach(function(r){var row=[];aovs.forEach(function(a){
+    var v=N*(1+r+r*r+r*r*r+r*r*r*r)*a*orders/10;row.push(v);if(v<min)min=v;if(v>max)max=v;});vals.push(row)});
+  function col(v){var t=(v-min)/(max-min);
+    function mix(c1,c2,t){return c1.map(function(x,i){return Math.round(x+(c2[i]-x)*t)})}
+    var lo=[246,215,220],mid=[253,243,227],hi=[205,227,213];
+    var c=t<0.5?mix(lo,mid,t*2):mix(mid,hi,(t-0.5)*2);
+    return "rgb("+c.join(",")+")"}
+  var html='<tr><th class="axis">repeat \\ AOV</th>'+aovs.map(function(a){return '<th class="axis">'+fmt(a)+'</th>'}).join('')+'</tr>';
+  reps.forEach(function(r,i){html+='<tr><th class="axis">'+Math.round(r*100)+'%</th>'+
+    vals[i].map(function(v,j){var b=(i===3&&j===3)?' class="base"':'';
+      return '<td'+b+' style="background:'+col(v)+'">'+Math.round(v).toLocaleString("en-IN")+'</td>'}).join('')+'</tr>'});
+  document.getElementById("heat").innerHTML=html;
+})();
+
+draw("base");
+document.querySelectorAll(".scenario button").forEach(function(b){
+  b.addEventListener("click",function(){draw(b.getAttribute("data-sc"))});
+});
+})();
+</script>
+</body>
+</html>

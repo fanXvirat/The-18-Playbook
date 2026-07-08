@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>The 18 Playbook | one8 World × Agilitas: An Independent Strategy Case</title>
+<meta name="description" content="An independent, source-backed strategy case on one8 World, the Virat Kohli and Agilitas Sports venture. Deal architecture, launch readout, market sizing, the Jordan Brand test, a three-scenario financial model and a risk register."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --paper:#FAF8F2;
+  --paper2:#F2EFE6;
+  --plate:#FFFFFF;
+  --ink:#1A160F;
+  --ink2:#4C463B;
+  --muted:#7A7365;
+  --hair:#E3DECF;
+  --hair2:#CFC8B4;
+  --crimson:#A6192E;
+  --crimson-deep:#7C0F21;
+  --green:#2F5B41;
+  --ochre:#A87E24;
+  --night:#14100A;
+  --night2:#1E1912;
+  --night-hair:#3A3225;
+  --night-text:#F1EBDD;
+  --night-muted:#A79C86;
+  --max:1140px;
+  --display:'Archivo',system-ui,sans-serif;
+  --body:'Newsreader',Georgia,serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17.5px;line-height:1.68;-webkit-font-smoothing:antialiased}
+::selection{background:var(--crimson);color:#FFF6EE}
+a{color:var(--crimson-deep);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--crimson)}
+:focus-visible{outline:2px solid var(--crimson);outline-offset:3px;border-radius:2px}
+img,svg{max-width:100%;height:auto;display:block}
+.wrap{width:min(var(--max),calc(100% - 48px));margin:0 auto}
+
+/* ---------- seam motif ---------- */
+.seam{height:10px;background:var(--crimson);position:relative;overflow:hidden}
+.seam::before,.seam::after{content:"";position:absolute;left:0;right:0;height:0;border-top:2px dashed rgba(250,248,242,.85)}
+.seam::before{top:2px}
+.seam::after{bottom:2px}
+.seam.thin{height:8px}
+.seam.night::before,.seam.night::after{border-color:rgba(20,16,10,.55)}
+
+/* ---------- topbar ---------- */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(250,248,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--hair)}
+.topbar-in{display:flex;align-items:center;gap:18px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand-mark{width:30px;height:30px;flex:0 0 auto}
+.brand b{font-family:var(--display);font-weight:900;font-size:15px;letter-spacing:.06em;text-transform:uppercase;line-height:1}
+.brand span{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-top:3px}
+.topnav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.topnav::-webkit-scrollbar{display:none}
+.topnav a{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);text-decoration:none;padding:8px 10px;border-radius:3px;white-space:nowrap}
+.topnav a:hover{color:var(--crimson-deep);background:var(--paper2)}
+.topnav a.active{color:#FFF6EE;background:var(--crimson)}
+.progress{position:absolute;left:0;bottom:-1px;height:3px;background:var(--crimson);width:0}
+
+/* ---------- type ---------- */
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--crimson-deep);display:flex;align-items:center;gap:12px}
+.kicker::after{content:"";flex:1;height:1px;background:var(--hair2);max-width:120px}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.015em}
+h1{font-weight:900;font-size:clamp(46px,7.4vw,104px);line-height:.94;text-transform:uppercase;letter-spacing:-.02em}
+h1 .red{color:var(--crimson)}
+h2{font-weight:800;font-size:clamp(30px,3.8vw,52px);line-height:1.02;text-transform:uppercase;max-width:22ch}
+h3{font-weight:800;font-size:20px;line-height:1.25;letter-spacing:0}
+.lede{font-size:clamp(18px,2vw,21px);line-height:1.62;color:var(--ink2);max-width:70ch}
+.lede strong,.prose strong{font-weight:600;color:var(--ink)}
+.prose{max-width:72ch;color:var(--ink2)}
+.prose p+p{margin-top:14px}
+.prose em{font-style:italic}
+.smono{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+sup.cite{font-family:var(--mono);font-size:.55em;letter-spacing:0;vertical-align:super}
+sup.cite a{color:var(--crimson-deep);text-decoration:none}
+sup.cite a:hover{text-decoration:underline}
+
+section{padding:96px 0 40px}
+.sec-head{display:grid;grid-template-columns:110px 1fr;gap:26px;align-items:start;margin-bottom:40px}
+.sec-no{font-family:var(--display);font-weight:900;font-size:70px;line-height:.85;color:var(--paper);-webkit-text-stroke:1.6px var(--crimson);letter-spacing:-.02em;padding-top:6px}
+.sec-head .lede{margin-top:16px}
+
+/* ---------- hero ---------- */
+.hero{padding:72px 0 0}
+.hero-grid{display:grid;grid-template-columns:1.5fr .9fr;gap:48px;align-items:end}
+.hero .kicker{margin-bottom:22px}
+.hero-sub{margin-top:26px;font-size:clamp(18px,2vw,21.5px);line-height:1.6;color:var(--ink2);max-width:62ch}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:13px 20px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;background:transparent;border-radius:3px;cursor:pointer}
+.btn:hover{border-color:var(--crimson);color:var(--crimson-deep);background:rgba(166,25,46,.05)}
+.btn.solid{background:var(--crimson);border-color:var(--crimson);color:#FFF6EE}
+.btn.solid:hover{background:var(--crimson-deep);color:#FFF6EE}
+.ball-figure{justify-self:end;text-align:center;padding-bottom:8px}
+.ball-figure .cap{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:14px;line-height:1.8}
+
+/* scoreboard */
+.scoreboard{margin-top:56px;border:1.5px solid var(--ink);background:var(--plate)}
+.scoreboard-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 18px;border-bottom:1.5px solid var(--ink);background:var(--ink);color:var(--paper)}
+.scoreboard-head b{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+.scoreboard-grid{display:grid;grid-template-columns:repeat(6,1fr)}
+.score{padding:20px 18px 18px;border-right:1px solid var(--hair);min-width:0}
+.score:last-child{border-right:0}
+.score .v{font-family:var(--display);font-weight:900;font-size:clamp(24px,2.6vw,34px);line-height:1;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+.score .v.red{color:var(--crimson)}
+.score .v.green{color:var(--green)}
+.score .l{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:9px;line-height:1.65}
+
+/* ---------- cards & exhibits ---------- */
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g23{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.card{background:var(--plate);border:1px solid var(--hair);border-top:3px solid var(--ink);padding:24px;min-width:0}
+.card.red{border-top-color:var(--crimson)}
+.card.green{border-top-color:var(--green)}
+.card.ochre{border-top-color:var(--ochre)}
+.card h3{margin-bottom:10px}
+.card p{color:var(--ink2);font-size:16px;line-height:1.62}
+.card .smono{display:block;margin-bottom:10px}
+.kpi .v{font-family:var(--display);font-weight:900;font-size:40px;line-height:1;letter-spacing:-.02em}
+.kpi .v.red{color:var(--crimson)}.kpi .v.green{color:var(--green)}.kpi .v.ochre{color:var(--ochre)}
+.kpi .l{font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-top:10px;line-height:1.7}
+.kpi .n{font-size:14.5px;color:var(--ink2);margin-top:10px;line-height:1.55}
+
+.exhibit{margin:44px 0;background:var(--plate);border:1.5px solid var(--ink)}
+.exhibit-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;padding:12px 20px;border-bottom:1.5px solid var(--ink)}
+.exhibit-bar b{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--crimson-deep);font-weight:600}
+.exhibit-bar span{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.01em}
+.exhibit-body{padding:24px 20px}
+.exhibit-note{padding:12px 20px 16px;border-top:1px solid var(--hair);font-family:var(--mono);font-size:10.5px;line-height:1.8;letter-spacing:.03em;color:var(--muted)}
+.chart-box{position:relative;height:380px}
+@media(max-width:700px){.chart-box{height:300px}}
+
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1.5px solid var(--ink);font-weight:500}
+td{padding:13px 12px;border-bottom:1px solid var(--hair);vertical-align:top;color:var(--ink2);line-height:1.55}
+td b{color:var(--ink);font-weight:600}
+tr:last-child td{border-bottom:0}
+td.num{font-family:var(--mono);font-size:13.5px;white-space:nowrap;color:var(--ink)}
+.tag{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:2px;border:1px solid var(--hair2);color:var(--ink2);white-space:nowrap}
+.tag.red{border-color:rgba(166,25,46,.4);color:var(--crimson-deep);background:rgba(166,25,46,.06)}
+.tag.green{border-color:rgba(47,91,65,.4);color:var(--green);background:rgba(47,91,65,.07)}
+.tag.ochre{border-color:rgba(168,126,36,.45);color:#7d5d18;background:rgba(168,126,36,.08)}
+
+/* callout & verdict */
+.callout{border-left:4px solid var(--crimson);background:var(--plate);padding:22px 26px;margin:30px 0;max-width:78ch}
+.callout p{font-size:18.5px;line-height:1.6;color:var(--ink)}
+.verdict{background:var(--ink);color:var(--paper);padding:34px 32px;margin:36px 0;position:relative}
+.verdict::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--crimson)}
+.verdict .smono{color:#B9AE97;margin-bottom:12px;display:block}
+.verdict p{font-family:var(--display);font-weight:700;font-size:clamp(19px,2.2vw,25px);line-height:1.4;letter-spacing:0;max-width:64ch}
+.verdict p .red{color:#E86A7C}
+
+/* timeline */
+.timeline{border-left:2px solid var(--hair2);margin-left:8px;padding-left:28px;display:grid;gap:22px}
+.tl{position:relative}
+.tl::before{content:"";position:absolute;left:-35px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:3px solid var(--crimson)}
+.tl .d{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--crimson-deep)}
+.tl h3{margin:5px 0 4px;font-size:17.5px}
+.tl p{font-size:15px;color:var(--ink2);max-width:64ch}
+
+/* lists */
+.rlist{display:grid;gap:0;counter-reset:r}
+.rlist li{list-style:none;counter-increment:r;display:grid;grid-template-columns:52px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--hair)}
+.rlist li:last-child{border-bottom:0}
+.rlist li::before{content:counter(r,decimal-leading-zero);font-family:var(--display);font-weight:900;font-size:26px;color:var(--paper);-webkit-text-stroke:1.2px var(--crimson);line-height:1.1}
+.rlist h3{font-size:17px;margin-bottom:5px}
+.rlist p{font-size:15.5px;color:var(--ink2);max-width:70ch}
+
+/* keep-fix-add */
+.kfa{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1.5px solid var(--ink);background:var(--plate)}
+.kfa>div{padding:22px;border-right:1px solid var(--hair)}
+.kfa>div:last-child{border-right:0}
+.kfa .smono{display:block;margin-bottom:12px}
+.kfa ul{list-style:none;display:grid;gap:9px}
+.kfa li{font-size:15px;color:var(--ink2);padding-left:18px;position:relative;line-height:1.5}
+.kfa li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:2.5px}
+.kfa .keep li::before{background:var(--green)}
+.kfa .fix li::before{background:var(--crimson)}
+.kfa .add li::before{background:var(--ochre)}
+
+/* ---------- night band (model) ---------- */
+.night{background:var(--night);color:var(--night-text)}
+.night .kicker{color:#E08694}
+.night .kicker::after{background:var(--night-hair)}
+.night .sec-no{color:var(--night);-webkit-text-stroke:1.6px #E08694}
+.night h2,.night h3{color:var(--night-text)}
+.night .lede,.night .prose,.night p{color:var(--night-muted)}
+.night .card{background:var(--night2);border-color:var(--night-hair);border-top-color:var(--night-text)}
+.night .card.red{border-top-color:#D9505F}
+.night .card.green{border-top-color:#5F9B77}
+.night .kpi .v{color:var(--night-text)}
+.night .kpi .v.red{color:#E86A7C}.night .kpi .v.green{color:#7FBF97}.night .kpi .v.ochre{color:#D8B05E}
+.night .exhibit{background:var(--night2);border-color:var(--night-hair)}
+.night .exhibit-bar{border-bottom-color:var(--night-hair)}
+.night .exhibit-bar b{color:#E86A7C}
+.night .exhibit-bar span{color:var(--night-text)}
+.night .exhibit-note{border-top-color:var(--night-hair);color:#8D8168}
+.night th{color:#8D8168;border-bottom-color:var(--night-hair)}
+.night td{border-bottom-color:#2C2619;color:var(--night-muted)}
+.night td b,.night td.num{color:var(--night-text)}
+.night .smono{color:#8D8168}
+
+/* scenario switch */
+.scenario{display:inline-flex;border:1.5px solid var(--night-hair);border-radius:4px;overflow:hidden;margin:8px 0 28px}
+.scenario button{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;padding:12px 26px;background:transparent;border:0;color:var(--night-muted);cursor:pointer}
+.scenario button+button{border-left:1.5px solid var(--night-hair)}
+.scenario button.active{background:var(--crimson);color:#FFF6EE}
+.scenario button:hover:not(.active){color:var(--night-text)}
+
+/* risk matrix */
+.matrix-wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px;align-items:start}
+
+/* sources */
+.srcs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;counter-reset:s}
+.src{background:var(--plate);border:1px solid var(--hair);padding:16px 18px;display:grid;grid-template-columns:34px 1fr;gap:12px}
+.src::before{counter-increment:s;content:counter(s,decimal-leading-zero);font-family:var(--display);font-weight:900;font-size:20px;color:var(--crimson);line-height:1.2}
+.src b{display:block;font-family:var(--display);font-weight:700;font-size:14.5px;letter-spacing:.01em;line-height:1.35}
+.src p{font-size:13.5px;color:var(--muted);margin-top:4px;line-height:1.55}
+.src a{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;display:inline-block;margin-top:8px}
+
+/* footer */
+footer{border-top:1.5px solid var(--ink);padding:44px 0 60px;margin-top:60px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
+.foot-grid p{font-size:14.5px;color:var(--muted);max-width:60ch;line-height:1.7}
+.marquee{overflow:hidden;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);margin-top:44px;padding:11px 0;white-space:nowrap}
+.marquee div{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);animation:mq 46s linear infinite}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:960px){
+  .hero-grid{grid-template-columns:1fr}
+  .ball-figure{justify-self:start}
+  .scoreboard-grid{grid-template-columns:repeat(3,1fr)}
+  .score:nth-child(3n){border-right:0}
+  .score{border-bottom:1px solid var(--hair)}
+  .g3,.kfa{grid-template-columns:1fr}
+  .kfa>div{border-right:0;border-bottom:1px solid var(--hair)}
+  .kfa>div:last-child{border-bottom:0}
+  .g2,.g23,.matrix-wrap,.srcs,.foot-grid{grid-template-columns:1fr}
+  .sec-head{grid-template-columns:1fr;gap:10px}
+  .sec-no{font-size:52px}
+  section{padding:70px 0 30px}
+}
+@media(max-width:560px){
+  .scoreboard-grid{grid-template-columns:repeat(2,1fr)}
+  .score:nth-child(3n){border-right:1px solid var(--hair)}
+  .score:nth-child(2n){border-right:0}
+  .table-scroll{overflow-x:auto}
+  .table-scroll table{min-width:640px}
+}
+.table-scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+
+<!-- ============ TOPBAR ============ -->
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="Back to top">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="#A6192E"/>
+        <path d="M11 6 C 24 16, 24 24, 11 34" stroke="#FAF8F2" stroke-width="1.6" fill="none" stroke-dasharray="3 3"/>
+        <path d="M29 6 C 16 16, 16 24, 29 34" stroke="#FAF8F2" stroke-width="1.6" fill="none" stroke-dasharray="3 3"/>
+      </svg>
+      <div><b>The 18 Playbook</b><span>one8 world &middot; strategy case</span></div>
+    </a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#answer">Answer</a>
+      <a href="#deal">Deal</a>
+      <a href="#platform">Platform</a>
+      <a href="#launch">Launch</a>
+      <a href="#market">Market</a>
+      <a href="#jordan">Jordan Test</a>
+      <a href="#strategy">Strategy</a>
+      <a href="#model">Model</a>
+      <a href="#risk">Risk</a>
+      <a href="#plan">100 Days</a>
+      <a href="#room">Data Room</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero" aria-label="Cover">
+  <div class="wrap">
+    <p class="kicker">Independent strategy case &middot; public sources &middot; July 2026</p>
+    <div class="hero-grid">
+      <div>
+        <h1>Can one8 become India's <span class="red">Jordan&nbsp;Brand?</span></h1>
+        <p class="hero-sub">On 21 June 2026, Virat Kohli walked onto a stage at Yashobhoomi in Delhi as a <strong>co-founder</strong>, not an endorser. He had declined a reported <strong>&#8377;300 crore</strong> Puma renewal, put <strong>&#8377;40 crore</strong> of his own money into a three-year-old startup, and tied his name to a shoe priced at <strong>&#8377;9,230</strong>, one rupee for every Test run he scored. This case examines whether that bet builds India's first athlete-founded performance house, or the most expensive brand launch in Indian sport.</p>
+        <div class="hero-ctas">
+          <a class="btn solid" href="#answer">Read the verdict</a>
+          <a class="btn" href="#model">Open the model</a>
+          <a class="btn" href="dashboard.html">Open the dashboard</a>
+          <a class="btn" href="#room">Open the data room</a>
+          <a class="btn" href="assets/one8-board-deck.pdf" target="_blank" rel="noopener noreferrer">View the deck PDF</a>
+          <a class="btn" href="assets/one8-executive-memo.pdf" target="_blank" rel="noopener noreferrer">View the memo PDF</a>
+          <a class="btn" href="#sources">Source room</a>
+        </div>
+      </div>
+      <figure class="ball-figure" aria-hidden="true">
+        <svg width="240" height="240" viewBox="0 0 240 240">
+          <defs>
+            <radialGradient id="ballshade" cx="36%" cy="30%" r="80%">
+              <stop offset="0%" stop-color="#C43349"/>
+              <stop offset="55%" stop-color="#A6192E"/>
+              <stop offset="100%" stop-color="#6E0D1D"/>
+            </radialGradient>
+          </defs>
+          <circle cx="120" cy="120" r="112" fill="url(#ballshade)"/>
+          <path d="M78 22 C 138 76, 138 164, 78 218" stroke="#FAF8F2" stroke-width="3" fill="none" stroke-dasharray="7 7"/>
+          <path d="M162 22 C 102 76, 102 164, 162 218" stroke="#FAF8F2" stroke-width="3" fill="none" stroke-dasharray="7 7"/>
+          <path d="M92 30 C 146 80, 146 160, 92 210" stroke="#FAF8F2" stroke-width="1.6" fill="none" stroke-dasharray="4 6" opacity=".7"/>
+          <path d="M148 30 C 94 80, 94 160, 148 210" stroke="#FAF8F2" stroke-width="1.6" fill="none" stroke-dasharray="4 6" opacity=".7"/>
+          <text x="120" y="140" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="900" font-size="58" fill="#FAF8F2">18</text>
+        </svg>
+        <figcaption class="cap">The red ball is the product truth.<br/>The seam runs through this whole case.</figcaption>
+      </figure>
+    </div>
+
+    <div class="scoreboard reveal" role="table" aria-label="Headline numbers">
+      <div class="scoreboard-head"><b>Match situation &middot; as of 02 Jul 2026</b><b>All figures from cited public sources</b></div>
+      <div class="scoreboard-grid">
+        <div class="score"><div class="v red">&#8377;300 Cr</div><div class="l">Reported Puma renewal Kohli declined <sup class="cite"><a href="#src-4">4</a></sup></div></div>
+        <div class="score"><div class="v">1.94%</div><div class="l">Kohli's CCPS stake for &#8377;40 Cr, plus equity for the one8 transfer <sup class="cite"><a href="#src-3">3</a></sup></div></div>
+        <div class="score"><div class="v">&#8377;1,350 Cr</div><div class="l">Agilitas manufacturing revenue, FY26, up from &#8377;642 Cr in FY23 <sup class="cite"><a href="#src-7">7</a></sup></div></div>
+        <div class="score"><div class="v green">2 mo</div><div class="l">Time to profitability for the first Sportsyard store <sup class="cite"><a href="#src-7">7</a></sup></div></div>
+        <div class="score"><div class="v ochre">$7.3B</div><div class="l">Jordan Brand revenue, Nike FY25. The ambition benchmark <sup class="cite"><a href="#src-14">14</a></sup></div></div>
+        <div class="score"><div class="v">5,000+</div><div class="l">"Founding 5000" buyers at the Global Premiere <sup class="cite"><a href="#src-9">9</a></sup></div></div>
+      </div>
+    </div>
+  </div>
+  <div style="height:56px"></div>
+  <div class="seam" aria-hidden="true"></div>
+</section>
+
+<!-- ============ 01 ANSWER ============ -->
+<section id="answer">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">01</div>
+      <div>
+        <p class="kicker">Executive summary</p>
+        <h2>The answer first</h2>
+        <p class="lede">A strategy case should not make the reader wait. Here is the verdict, the three judgments behind it, and the conditions under which it fails.</p>
+      </div>
+    </div>
+
+    <div class="verdict reveal">
+      <span class="smono">Verdict</span>
+      <p>one8 is a <span class="red">conditional yes</span>. It is the first Indian athlete brand where all four Jordan preconditions exist at once: a founder with singular cultural pull, an operator who has already built this market, owned manufacturing, and a product wedge (cricket) that global brands do not serve natively. The binding constraint has moved from awareness to execution. The next 24 months are decided by repeat purchase, fit quality and delivery discipline, not by reach.</p>
+    </div>
+
+    <div class="grid g3">
+      <div class="card red reveal">
+        <span class="smono">Judgment 01</span>
+        <h3>The structure changed before the shoes did</h3>
+        <p>For eight years, one8 was a licensing label inside Puma. In December 2025 it became founder equity inside a vertically integrated platform. Kohli traded a reported &#8377;300 crore renewal for a &#8377;40 crore CCPS stake, transfer equity and an exclusivity lock.<sup class="cite"><a href="#src-3">3</a>&nbsp;<a href="#src-4">4</a></sup> Value capture, product control and the failure mode all moved with it.</p>
+      </div>
+      <div class="card green reveal">
+        <span class="smono">Judgment 02</span>
+        <h3>The launch proved demand and priced the gap</h3>
+        <p>The Global Premiere sold out in minutes, filled Yashobhoomi with 5,000+ verified buyers and generated national reach with almost no paid media.<sup class="cite"><a href="#src-8">8</a>&nbsp;<a href="#src-9">9</a></sup> It also stress-tested operations in public. Attendee friction around queues and payments is now the most useful dataset the company owns.</p>
+      </div>
+      <div class="card ochre reveal">
+        <span class="smono">Judgment 03</span>
+        <h3>Jordan is the mechanics, not the mythology</h3>
+        <p>Jordan Brand did $7.3 billion in Nike's FY25 and pays its founder roughly $300 million a year in royalties.<sup class="cite"><a href="#src-14">14</a>&nbsp;<a href="#src-15">15</a></sup> The lesson worth copying is the machine: signature product, roster, scarcity records and a retro flywheel. Pasting a US basketball story onto Indian cricket is the fastest way to waste the asset.</p>
+      </div>
+    </div>
+
+    <div class="callout reveal">
+      <p><strong>Single-line strategy.</strong> Build a cricket-born performance company with a visible founder and a real operator: win cricket footwear first, let training earn reviews, let lifestyle carry the story, and refuse to discount the hero line. Scale only through proof gates.</p>
+    </div>
+
+    <div class="exhibit reveal">
+      <div class="exhibit-bar"><b>Exhibit 01</b><span>What must be true for the verdict to hold</span></div>
+      <div class="exhibit-body table-scroll">
+        <table>
+          <thead><tr><th>Condition</th><th>Evidence today</th><th>Falsifier to watch</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><b>Product survives scrutiny at premium prices</b></td><td>Cover Drive 18 worn in match play by Buttler, Rashid Khan, Jitesh Sharma and Padikkal during IPL 2026 <sup class="cite"><a href="#src-10">10</a></sup></td><td>Return rates above ~12% or grip and durability complaints from academy players</td><td class="num"><span class="tag ochre">Early</span></td></tr>
+            <tr><td><b>Operations match the brand promise</b></td><td>Mochiko runs six of the world's top ten sports brands through its lines <sup class="cite"><a href="#src-5">5</a></sup>; retail arm profitable fast <sup class="cite"><a href="#src-7">7</a></sup></td><td>A second launch with queue, payment or delivery failures</td><td class="num"><span class="tag red">Reset needed</span></td></tr>
+            <tr><td><b>Brand outgrows one face</b></td><td>Smriti Mandhana signed as co-creation partner for the women's line, April 2026 <sup class="cite"><a href="#src-11">11</a></sup>; Anushka Sharma leads one8 Yoga <sup class="cite"><a href="#src-12">12</a></sup></td><td>Every campaign still requires Kohli on camera by FY28</td><td class="num"><span class="tag ochre">Building</span></td></tr>
+            <tr><td><b>Capital lasts to breakeven</b></td><td>&#8377;725 Cr+ disclosed institutional funding; &#8377;225 Cr added June 2026 by Nexus and Rainmatter <sup class="cite"><a href="#src-6">6</a>&nbsp;<a href="#src-7">7</a></sup></td><td>Inventory-heavy retail expansion before repeat rates are proven</td><td class="num"><span class="tag green">Funded</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="exhibit-note">Status labels are the author's assessment. Every evidence cell links to a numbered public source in the source room.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 DEAL ============ -->
+<section id="deal">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">02</div>
+      <div>
+        <p class="kicker">Deal architecture</p>
+        <h2>The founder math behind walking away from &#8377;300 crore</h2>
+        <p class="lede">The internet read the December 2025 transaction as "Kohli sold one8 for &#8377;40 crore" and called it a bad trade. The filings describe something more interesting: a two-part swap of guaranteed endorsement income for equity in the whole platform.</p>
+      </div>
+    </div>
+
+    <div class="grid g23">
+      <div class="exhibit reveal" style="margin:0">
+        <div class="exhibit-bar"><b>Exhibit 02</b><span>Deal terms as reported and filed</span></div>
+        <div class="exhibit-body table-scroll">
+          <table>
+            <thead><tr><th>Term</th><th>Detail</th><th>Source</th></tr></thead>
+            <tbody>
+              <tr><td><b>Brand transfer</b></td><td>Agilitas acquires the one8 brand outright from Kohli; consideration reported as equity in the "mid single digits"</td><td class="num"><a href="#src-3">03</a></td></tr>
+              <tr><td><b>Cash investment</b></td><td>&#8377;40 crore from Kohli personally, for a 1.94% holding via compulsorily convertible preference shares per filings</td><td class="num"><a href="#src-3">03</a></td></tr>
+              <tr><td><b>Exclusivity</b></td><td>Kohli barred from endorsing any other sports brand, worldwide</td><td class="num"><a href="#src-3">03</a></td></tr>
+              <tr><td><b>Opportunity cost</b></td><td>Puma reportedly offered a renewal worth &#8377;300 crore (about $33M), which Kohli declined</td><td class="num"><a href="#src-4">04</a></td></tr>
+              <tr><td><b>Role</b></td><td>Co-founder of one8 with stated creative control; Kohli says he rejected 17 shoe iterations before approving the final "18"</td><td class="num"><a href="#src-13">13</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="exhibit-note">CCPS: compulsorily convertible preference shares. "Mid single digits" transfer equity has not been confirmed in filings; treat the combined stake as an estimate.</div>
+      </div>
+
+      <div class="grid" style="align-content:start">
+        <div class="card red reveal kpi">
+          <div class="v red">~&#8377;2,060 Cr</div>
+          <div class="l">Implied Agilitas valuation if &#8377;40 Cr bought 1.94%</div>
+          <div class="n">Author's arithmetic, not a disclosed figure. Strikingly close to Kroll's estimate of Kohli's own brand value: $231.1M, roughly &#8377;2,049 Cr.<sup class="cite"><a href="#src-16">16</a></sup> He effectively swapped a slice of his brand for a similar-sized slice of an operating company.</div>
+        </div>
+        <div class="card reveal kpi">
+          <div class="v">~2x</div>
+          <div class="l">How much Agilitas must appreciate for the equity to beat the declined Puma cash</div>
+          <div class="n">Illustrative: if Kohli's combined stake is ~6-7%, it matches &#8377;300 Cr only when Agilitas is worth roughly &#8377;4,300-5,000 Cr. The bet is on the platform, and it is a real bet, not a hedge.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exhibit reveal">
+      <div class="exhibit-bar"><b>Exhibit 03</b><span>Timeline: from licensing label to founder platform</span></div>
+      <div class="exhibit-body">
+        <div class="timeline">
+          <div class="tl"><span class="d">Nov 2017</span><h3>one8 launches inside Puma</h3><p>An eight-year licensing partnership. Puma designs, manufactures and distributes; Kohli fronts the brand across athleisure, footwear and fragrances.<sup class="cite"><a href="#src-2">2</a></sup></p></div>
+          <div class="tl"><span class="d">May 2023</span><h3>Agilitas founded</h3><p>Abhishek Ganguly leaves as Puma India MD, where he grew the business from about &#8377;20 crore to &#8377;3,900 crore over 18 years, and starts Agilitas with Atul Bajaj and Amit Prabhu.<sup class="cite"><a href="#src-5">5</a>&nbsp;<a href="#src-7">7</a></sup></p></div>
+          <div class="tl"><span class="d">Sep 2023</span><h3>Factory first: Mochiko acquired</h3><p>Four months in, Agilitas buys India's largest sports footwear contract manufacturer, then adds the long-term Lotto license (India, South Asia, Australia, South Africa) from WHP Global. &#8377;500 crore raised from Convergent Finance and Nexus in year one.<sup class="cite"><a href="#src-5">5</a>&nbsp;<a href="#src-6">6</a></sup></p></div>
+          <div class="tl"><span class="d">Jul 2025</span><h3>Lotto relaunches in India; Sportsyard opens</h3><p>The licensed brand tests the machine. Sportsyard, a 34,000 sq ft multi-brand retail format in Bengaluru, turns profitable within two months.<sup class="cite"><a href="#src-5">5</a>&nbsp;<a href="#src-7">7</a></sup></p></div>
+          <div class="tl"><span class="d">Dec 2025</span><h3>The one8 transaction</h3><p>Puma era ends. Agilitas acquires one8; Kohli invests &#8377;40 crore, takes 1.94% via CCPS plus transfer equity, and signs a global sports-brand exclusive.<sup class="cite"><a href="#src-3">3</a></sup></p></div>
+          <div class="tl"><span class="d">Apr-Jun 2026</span><h3>Roster and capital build</h3><p>Smriti Mandhana joins as women's co-creation partner.<sup class="cite"><a href="#src-11">11</a></sup> Anushka Sharma invests and co-creates one8 Yoga; Yuvraj Singh, Hardy Sandhu, Abhishek Sharma and 58 employees hold stakes.<sup class="cite"><a href="#src-7">7</a>&nbsp;<a href="#src-12">12</a></sup> Nexus and Rainmatter add &#8377;225 crore days before launch.<sup class="cite"><a href="#src-6">6</a></sup></p></div>
+          <div class="tl"><span class="d">21 Jun 2026</span><h3>The Global Premiere</h3><p>one8 World goes public at Yashobhoomi: India's first access-commerce launch, 5,000+ buyers in the room, Karan Aujla on stage, and a service stress test the brand did not plan for.<sup class="cite"><a href="#src-8">8</a>&nbsp;<a href="#src-9">9</a></sup></p></div>
+        </div>
+      </div>
+      <div class="exhibit-note">Sequence matters. The factory came before the brand, the license came before the flagship, and retail proved unit economics before one8 asked the platform to carry a founder's reputation.</div>
+    </div>
+
+    <div class="prose reveal">
+      <p><strong>Why the meme math misses the point.</strong> An endorsement pays a fee for reach. Equity pays for reach, product judgment and patience, and it compounds only if the operating company executes. The honest read is that Kohli converted a seller's position (renting his face to the highest bidder) into an owner's position with concentrated exposure to a single, young company. That is a worse trade if Agilitas stalls and a far better one if it becomes even a quarter of what Puma India became under the same operator. The structure also fixes the classic celebrity-brand failure mode seen in Kohli's own portfolio: One8 Commune's Bengaluru outlet closed over roughly &#8377;2 crore in dues, and Wrogn has struggled, both cases where the name outran the operations.<sup class="cite"><a href="#src-17">17</a></sup> This time the operations came first.</p>
+    </div>
+  </div>
+  <div style="height:40px"></div>
+  <div class="seam thin" aria-hidden="true"></div>
+</section>
+
+<!-- ============ 03 PLATFORM ============ -->
+<section id="platform">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">03</div>
+      <div>
+        <p class="kicker">The operating platform</p>
+        <h2>Kohli is the pull. Agilitas is the system.</h2>
+        <p class="lede">Celebrity attention is cheap to rent and hard to convert. What separates one8 from every prior Indian celebrity label is the machine underneath it: a factory, a licensed test brand, a retail lab and a capital stack, assembled in that order.</p>
+      </div>
+    </div>
+
+    <div class="exhibit reveal">
+      <div class="exhibit-bar"><b>Exhibit 04</b><span>The Agilitas value chain, mapped</span></div>
+      <div class="exhibit-body">
+        <svg viewBox="0 0 1080 360" role="img" aria-label="System map showing manufacturing, brands, channels and capital feeding one8" style="width:100%;height:auto">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#A6192E"/></marker>
+          </defs>
+          <!-- lanes -->
+          <text x="20" y="34" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="2" fill="#7A7365">MAKE</text>
+          <text x="20" y="160" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="2" fill="#7A7365">BRAND</text>
+          <text x="20" y="286" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="2" fill="#7A7365">SELL</text>
+          <!-- make -->
+          <g>
+            <rect x="110" y="14" width="300" height="86" fill="#FFFFFF" stroke="#1A160F" stroke-width="1.5"/>
+            <rect x="110" y="14" width="300" height="4" fill="#2F5B41"/>
+            <text x="128" y="46" font-family="Archivo, sans-serif" font-weight="800" font-size="17" fill="#1A160F">Mochiko Shoes</text>
+            <text x="128" y="68" font-family="Newsreader, serif" font-size="13" fill="#4C463B">India's largest sports footwear maker.</text>
+            <text x="128" y="86" font-family="Newsreader, serif" font-size="13" fill="#4C463B">&#8377;642 Cr (FY23) &#8594; &#8377;1,350 Cr (FY26).</text>
+            <rect x="440" y="14" width="270" height="86" fill="#FFFFFF" stroke="#1A160F" stroke-width="1.5"/>
+            <rect x="440" y="14" width="270" height="4" fill="#2F5B41"/>
+            <text x="458" y="46" font-family="Archivo, sans-serif" font-weight="800" font-size="17" fill="#1A160F">B2B client base</text>
+            <text x="458" y="68" font-family="Newsreader, serif" font-size="13" fill="#4C463B">Makes for adidas, Puma, Skechers,</text>
+            <text x="458" y="86" font-family="Newsreader, serif" font-size="13" fill="#4C463B">New Balance, ASICS and more.</text>
+          </g>
+          <!-- brand -->
+          <g>
+            <rect x="110" y="132" width="300" height="86" fill="#FFFFFF" stroke="#A6192E" stroke-width="2"/>
+            <rect x="110" y="132" width="300" height="4" fill="#A6192E"/>
+            <text x="128" y="164" font-family="Archivo, sans-serif" font-weight="900" font-size="18" fill="#A6192E">one8 (owned)</text>
+            <text x="128" y="186" font-family="Newsreader, serif" font-size="13" fill="#4C463B">Founder-led hero brand. Cricket</text>
+            <text x="128" y="204" font-family="Newsreader, serif" font-size="13" fill="#4C463B">performance, training, lifestyle, yoga.</text>
+            <rect x="440" y="132" width="270" height="86" fill="#FFFFFF" stroke="#1A160F" stroke-width="1.5"/>
+            <rect x="440" y="132" width="270" height="4" fill="#A87E24"/>
+            <text x="458" y="164" font-family="Archivo, sans-serif" font-weight="800" font-size="17" fill="#1A160F">Lotto (licensed)</text>
+            <text x="458" y="186" font-family="Newsreader, serif" font-size="13" fill="#4C463B">Long-term license: India, South Asia,</text>
+            <text x="458" y="204" font-family="Newsreader, serif" font-size="13" fill="#4C463B">Australia, South Africa. Live Jul 2025.</text>
+          </g>
+          <!-- sell -->
+          <g>
+            <rect x="110" y="250" width="300" height="86" fill="#FFFFFF" stroke="#1A160F" stroke-width="1.5"/>
+            <rect x="110" y="250" width="300" height="4" fill="#1A160F"/>
+            <text x="128" y="282" font-family="Archivo, sans-serif" font-weight="800" font-size="17" fill="#1A160F">Sportsyard retail</text>
+            <text x="128" y="304" font-family="Newsreader, serif" font-size="13" fill="#4C463B">34,000 sq ft multi-brand format. First</text>
+            <text x="128" y="322" font-family="Newsreader, serif" font-size="13" fill="#4C463B">store profitable in 2 months; 10 planned.</text>
+            <rect x="440" y="250" width="270" height="86" fill="#FFFFFF" stroke="#1A160F" stroke-width="1.5"/>
+            <rect x="440" y="250" width="270" height="4" fill="#1A160F"/>
+            <text x="458" y="282" font-family="Archivo, sans-serif" font-weight="800" font-size="17" fill="#1A160F">D2C + access drops</text>
+            <text x="458" y="304" font-family="Newsreader, serif" font-size="13" fill="#4C463B">one8.com, app, District by Zomato.</text>
+            <text x="458" y="322" font-family="Newsreader, serif" font-size="13" fill="#4C463B">E-commerce target: 25-30% of revenue.</text>
+          </g>
+          <!-- capital column -->
+          <g>
+            <rect x="760" y="14" width="300" height="322" fill="#F2EFE6" stroke="#1A160F" stroke-width="1.5"/>
+            <text x="780" y="48" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="2" fill="#7C0F21">CAPITAL &amp; PEOPLE</text>
+            <text x="780" y="82" font-family="Newsreader, serif" font-size="14" fill="#1A160F">&#8377;400 Cr &middot; Convergent Finance, 2023</text>
+            <text x="780" y="108" font-family="Newsreader, serif" font-size="14" fill="#1A160F">&#8377;100 Cr &middot; Nexus Venture, Dec 2023</text>
+            <text x="780" y="134" font-family="Newsreader, serif" font-size="14" fill="#1A160F">&#8377;225 Cr &middot; Nexus + Rainmatter, Jun 2026</text>
+            <text x="780" y="160" font-family="Newsreader, serif" font-size="14" fill="#1A160F">&#8377;40 Cr &middot; Virat Kohli, Dec 2025</text>
+            <line x1="780" y1="180" x2="1040" y2="180" stroke="#CFC8B4" stroke-width="1"/>
+            <text x="780" y="208" font-family="Newsreader, serif" font-size="14" fill="#4C463B">Strategic holders: Anushka Sharma,</text>
+            <text x="780" y="230" font-family="Newsreader, serif" font-size="14" fill="#4C463B">Yuvraj Singh, Hardy Sandhu, Abhishek</text>
+            <text x="780" y="252" font-family="Newsreader, serif" font-size="14" fill="#4C463B">Sharma, 58 employees (2025 round).</text>
+            <line x1="780" y1="272" x2="1040" y2="272" stroke="#CFC8B4" stroke-width="1"/>
+            <text x="780" y="300" font-family="Newsreader, serif" font-size="14" fill="#4C463B">Design: Richard Zartman, VP Footwear</text>
+            <text x="780" y="322" font-family="Newsreader, serif" font-size="14" fill="#4C463B">Design, founding team.</text>
+          </g>
+          <!-- arrows -->
+          <line x1="260" y1="100" x2="260" y2="130" stroke="#A6192E" stroke-width="2" marker-end="url(#arr)"/>
+          <line x1="575" y1="100" x2="575" y2="130" stroke="#A6192E" stroke-width="2" marker-end="url(#arr)"/>
+          <line x1="260" y1="218" x2="260" y2="248" stroke="#A6192E" stroke-width="2" marker-end="url(#arr)"/>
+          <line x1="575" y1="218" x2="575" y2="248" stroke="#A6192E" stroke-width="2" marker-end="url(#arr)"/>
+          <line x1="758" y1="175" x2="712" y2="175" stroke="#A6192E" stroke-width="2" marker-end="url(#arr)"/>
+        </svg>
+      </div>
+      <div class="exhibit-note">Sources: Agilitas funding and Mochiko revenue per YourStory, BW Disrupt and Inc42 coverage of the June 2026 round [06] [07]; Mochiko client roster and Lotto license per SGI Europe and press [05]; Zartman appointment per SGI Europe [05].</div>
+    </div>
+
+    <div class="grid g3">
+      <div class="card reveal kpi"><div class="v">6 / 10</div><div class="l">Of the world's top ten sports brands run production through Mochiko lines</div><div class="n">The factory teaches the platform what global quality control looks like before one8 asks for it.<sup class="cite"><a href="#src-5">5</a></sup></div></div>
+      <div class="card reveal kpi"><div class="v green">&#8377;765 Cr+</div><div class="l">Total disclosed funding including Kohli's cheque</div><div class="n">Convergent, Nexus (twice), Rainmatter and strategic investors. Repeat institutional backing is the signal here.<sup class="cite"><a href="#src-6">6</a>&nbsp;<a href="#src-7">7</a></sup></div></div>
+      <div class="card reveal kpi"><div class="v red">&#8377;3,900 Cr</div><div class="l">Where Ganguly took Puma India from &#8377;20 Cr, over 18 years</div><div class="n">The single most important non-financial asset in this case: the operator has run this exact playbook once already.<sup class="cite"><a href="#src-5">5</a></sup></div></div>
+    </div>
+
+    <div class="exhibit reveal">
+      <div class="exhibit-bar"><b>Exhibit 05</b><span>Ownership read: Puma-era one8 vs Agilitas-era one8</span></div>
+      <div class="exhibit-body table-scroll">
+        <table>
+          <thead><tr><th>Dimension</th><th>Puma era (2017-2025)</th><th>Agilitas era (2025- )</th><th>Why it matters</th></tr></thead>
+          <tbody>
+            <tr><td><b>Economics</b></td><td>Licensing and endorsement fees</td><td>Founder equity in the platform, exclusivity locked</td><td>Upside and downside both concentrate; incentives finally align with product quality</td></tr>
+            <tr><td><b>Product control</b></td><td>Design and calendar set in Herzogenaurach</td><td>Own architecture; Kohli rejected 17 iterations of the hero shoe <sup class="cite"><a href="#src-13">13</a></sup></td><td>Cricket-native design language becomes possible</td></tr>
+            <tr><td><b>Manufacturing</b></td><td>Puma's global supply chain</td><td>Owned: Mochiko, 20M+ pairs annual capacity <sup class="cite"><a href="#src-5">5</a></sup></td><td>Margin capture plus speed; also inventory risk moves in-house</td></tr>
+            <tr><td><b>Distribution</b></td><td>Puma retail and marketplaces</td><td>D2C, District drops, Sportsyard, selective retail; US named as first export market <sup class="cite"><a href="#src-3">3</a></sup></td><td>Customer data ownership, and working-capital exposure</td></tr>
+            <tr><td><b>Failure mode</b></td><td>Under-monetised fame</td><td>Operational overreach</td><td>The risk register in Section 09 is built around this shift</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="exhibit-note">Reading: the platform swap did not reduce risk. It exchanged a low-ceiling, low-variance position for a high-ceiling, high-variance one, and moved the burden of proof from marketing to operations.</div>
+    </div>
+  </div>
+  <div style="height:40px"></div>
+  <div class="seam thin" aria-hidden="true"></div>
+</section>
+
+<!-- ============ 04 LAUNCH ============ -->
+<section id="launch">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">04</div>
+      <div>
+        <p class="kicker">Event readout &middot; 21 June 2026</p>
+        <h2>The launch was a live experiment. Read it like one.</h2>
+        <p class="lede">The Global Premiere did two jobs at once. It proved that a founder-led Indian sports brand can create a genuine national moment, and it exposed exactly where the operating system breaks under load. Both results are valuable.</p>
+      </div>
+    </div>
+
+    <div class="exhibit reveal">
+      <div class="exhibit-bar"><b>Exhibit 06</b><span>Access commerce: how the mechanic worked</span></div>
+      <div class="exhibit-body">
+        <svg viewBox="0 0 1080 210" role="img" aria-label="Five step flow from shoe purchase to community membership" style="width:100%;height:auto">
+          <defs><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#A6192E"/></marker></defs>
+          <g font-family="Archivo, sans-serif" font-weight="800" font-size="15" fill="#1A160F">
+            <rect x="10" y="40" width="188" height="120" fill="#FFFFFF" stroke="#1A160F" stroke-width="1.5"/><rect x="10" y="40" width="188" height="4" fill="#A6192E"/>
+            <text x="26" y="76">1 &middot; Buy the shoe</text>
+            <text x="26" y="100" font-family="Newsreader, serif" font-weight="400" font-size="12.5" fill="#4C463B">Pre-book on District by</text>
+            <text x="26" y="118" font-family="Newsreader, serif" font-weight="400" font-size="12.5" fill="#4C463B">Zomato. No tickets exist.</text>
+            <rect x="228" y="40" width="188" height="120" fill="#FFFFFF" stroke="#1A160F" stroke-width="1.5"/><rect x="228" y="40" width="188" height="4" fill="#A6192E"/>
+            <text x="244" y="76">2 &middot; QR is the pass</text>
+            <text x="244" y="100" font-family="Newsreader, serif" font-weight="400" font-size="12.5" fill="#4C463B">Purchase generates a</text>
+            <text x="244" y="118" font-family="Newsreader, serif" font-weight="400" font-size="12.5" fill="#4C463B">scan-once entry code.</text>
+            <rect x="446" y="40" width="188" height="120" fill="#FFFFFF" stroke="#1A160F" stroke-width="1.5"/><rect x="446" y="40" width="188" height="4" fill="#A6192E"/>
+            <text x="462" y="76">3 &middot; Attend &amp; collect</text>
+            <text x="462" y="100" font-family="Newsreader, serif" font-weight="400" font-size="12.5" fill="#4C463B">Pick up the pair at</text>
+            <text x="462" y="118" font-family="Newsreader, serif" font-weight="400" font-size="12.5" fill="#4C463B">Yashobhoomi, live show.</text>
+            <rect x="664" y="40" width="188" height="120" fill="#FFFFFF" stroke="#1A160F" stroke-width="1.5"/><rect x="664" y="40" width="188" height="4" fill="#A6192E"/>
+            <text x="680" y="76">4 &middot; Data captured</text>
+            <text x="680" y="100" font-family="Newsreader, serif" font-weight="400" font-size="12.5" fill="#4C463B">Every attendee is a paying</text>
+            <text x="680" y="118" font-family="Newsreader, serif" font-weight="400" font-size="12.5" fill="#4C463B">customer with size on file.</text>
+            <rect x="882" y="40" width="188" height="120" fill="#1A160F" stroke="#1A160F" stroke-width="1.5"/>
+            <text x="898" y="76" fill="#FAF8F2">5 &middot; Founding 5000</text>
+            <text x="898" y="100" font-family="Newsreader, serif" font-weight="400" font-size="12.5" fill="#CFC8B4">Buyers become origin-story</text>
+            <text x="898" y="118" font-family="Newsreader, serif" font-weight="400" font-size="12.5" fill="#CFC8B4">members, primed to repeat.</text>
+          </g>
+          <line x1="200" y1="100" x2="226" y2="100" stroke="#A6192E" stroke-width="2" marker-end="url(#arr2)"/>
+          <line x1="418" y1="100" x2="444" y2="100" stroke="#A6192E" stroke-width="2" marker-end="url(#arr2)"/>
+          <line x1="636" y1="100" x2="662" y2="100" stroke="#A6192E" stroke-width="2" marker-end="url(#arr2)"/>
+          <line x1="854" y1="100" x2="880" y2="100" stroke="#A6192E" stroke-width="2" marker-end="url(#arr2)"/>
+        </svg>
+      </div>
+      <div class="exhibit-note">Why this beats ticketing: resale collapses because the pass is a physical product, the room fills with verified buyers rather than press fillers, and scarcity becomes an authentic signal. The nearest global analogue is Nike's SNKRS exclusives, which have never tied purchase to physical event access at this scale in India [08].</div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card green reveal">
+        <span class="smono">What the event proved</span>
+        <h3>The cultural engine is real</h3>
+        <p>The drop sold out within minutes of opening on 3 June; buyers travelled from Goa, Chennai, Jammu, Indore, Mysore, Panipat and Lucknow.<sup class="cite"><a href="#src-8">8</a></sup> A campaign film was projected on the Bandra-Worli Sea Link with near-zero traditional media spend.<sup class="cite"><a href="#src-9">9</a></sup> Karan Aujla performed, Masaba Gupta staged a runway, and Kohli gifting the first Seam XVIII pair to his childhood coach Rajkumar Sharma became the emotional clip of the launch.<sup class="cite"><a href="#src-8">8</a>&nbsp;<a href="#src-10">10</a></sup> Very few brands anywhere can combine sport, music, fashion and sentiment into one national moment. one8 just demonstrated it can.</p>
+      </div>
+      <div class="card red reveal">
+        <span class="smono">What the event exposed</span>
+        <h3>Service is part of the product</h3>
+        <p>Attendee posts and event coverage flagged long queues, patchy network coverage, payment friction and crowd stress at peak entry windows.<sup class="cite"><a href="#src-9">9</a></sup> The first sell-out also angered fans who never reached checkout; one widely shared post called the model "rage bait for sneakerheads."<sup class="cite"><a href="#src-9">9</a></sup> None of this is fatal. All of it is memory. For a brand pricing shoes at &#8377;9,230 to &#8377;13,999, the first physical touchpoint set a service bar the next drop must clear visibly.</p>
+      </div>
+    </div>
+
+    <div class="exhibit reveal">
+      <div class="exhibit-bar"><b>Exhibit 07</b><span>Operating readout: keep, fix, add before the next large drop</span></div>
+      <div class="exhibit-body" style="padding:0">
+        <div class="kfa" style="border:0">
+          <div class="keep"><span class="smono" style="color:var(--green)">Keep</span>
+            <ul><li>Product-as-pass access commerce with scan-once QR validation</li><li>Founder storytelling with genuine creative involvement</li><li>Music and fashion crossover (Aujla, Masaba) that widens the audience beyond cricket</li><li>Numbered, story-priced hero drops like the &#8377;9,230 Test Red</li><li>App-first data capture through District</li></ul>
+          </div>
+          <div class="fix"><span class="smono" style="color:var(--crimson)">Fix</span>
+            <ul><li>Entry wave management and queue communication</li><li>Live dependence on venue network for payments and validation</li><li>Sell-out messaging that leaves losing fans with nothing</li><li>On-site billing lanes, water points and exit flow</li><li>Post-event follow-up for attendees who faced friction</li></ul>
+          </div>
+          <div class="add"><span class="smono" style="color:var(--ochre)">Add</span>
+            <ul><li>Timed entry slots tied to purchase order</li><li>Offline QR validation and payment fallback rails</li><li>Waitlist-with-priority for fans who missed the drop</li><li>Visible service desks and a recovery lane with credit codes</li><li>Live queue dashboards shared with attendees</li></ul>
+          </div>
+        </div>
+      </div>
+      <div class="exhibit-note">Strategy read: treat the friction as the most valuable data purchased with the event budget. A public service reset, executed before the second drop, converts a complaint cycle into a trust story.</div>
+    </div>
+  </div>
+  <div style="height:40px"></div>
+  <div class="seam thin" aria-hidden="true"></div>
+</section>
+
+<!-- ============ 05 MARKET ============ -->
+<section id="market">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">05</div>
+      <div>
+        <p class="kicker">Market &amp; competition</p>
+        <h2>The market is big. The definitions are messy. Use ranges.</h2>
+        <p class="lede">Published India sportswear numbers disagree by an order of magnitude because each source draws the category differently. Narrow "sports apparel" estimates sit near $0.9-1.1 billion for 2025-26, while broad sportswear and athleisure framings run to $8 billion and beyond.<sup class="cite"><a href="#src-18">18</a>&nbsp;<a href="#src-19">19</a></sup> A credible case does not pick the flattering number. It anchors on what competitors actually invoice.</p>
+      </div>
+    </div>
+
+    <div class="exhibit reveal">
+      <div class="exhibit-bar"><b>Exhibit 08</b><span>What the incumbents actually bill: India revenue, latest reported year</span></div>
+      <div class="exhibit-body"><div class="chart-box"><canvas id="chartComp" aria-label="Bar chart of India sportswear revenues by company"></canvas></div></div>
+      <div class="exhibit-note">&#8377; crore, FY25 or CY2024 as reported [20]. Decathlon &#8377;4,133 Cr; Puma &#8377;3,274 Cr across 570+ stores; adidas ~&#8377;3,114 Cr; Campus Activewear &#8377;1,770+ Cr (FY26, per company); Nike &#8377;1,380 Cr; Reebok (ABFRL) ~&#8377;450 Cr; Technosport &#8377;436 Cr. Agilitas manufacturing arm shown for scale, not brand revenue. one8 brand revenue is not yet disclosed.</div>
+    </div>
+
+    <div class="grid g3">
+      <div class="card reveal">
+        <span class="smono">White space 01</span>
+        <h3>Cricket has no native performance brand</h3>
+        <p>Global brands speak running, football and basketball fluently. None has built a product grammar around batting grip, spikes, turf and tennis-ball cricket for Indian conditions. Cricket is the one territory where a local challenger holds home advantage by definition, and it is the sport one8's founder personifies.</p>
+      </div>
+      <div class="card reveal">
+        <span class="smono">White space 02</span>
+        <h3>The premium middle is thin</h3>
+        <p>India has strong mass players (Campus, Technosport at entry prices) and global premium brands above them. A &#8377;5,500 to &#8377;14,000 ladder with founder credibility and Indian design codes sits in a band where the main competition is imported brand equity, not local product truth. Lululemon's planned India entry via Tata CliQ shows the premium tier is being contested now.<sup class="cite"><a href="#src-7">7</a></sup></p>
+      </div>
+      <div class="card reveal">
+        <span class="smono">White space 03</span>
+        <h3>Women's is the fastest lane</h3>
+        <p>Women's activewear is growing faster than the category, with BlissClub crossing a &#8377;250 crore annualised run rate in January 2026 from &#8377;92 crore in FY24.<sup class="cite"><a href="#src-20">20</a></sup> one8 responded with structure, not a colourway: Mandhana as co-creation partner and an Anushka-led yoga line.<sup class="cite"><a href="#src-11">11</a>&nbsp;<a href="#src-12">12</a></sup></p>
+      </div>
+    </div>
+
+    <div class="exhibit reveal">
+      <div class="exhibit-bar"><b>Exhibit 09</b><span>The one8 price ladder vs proof required</span></div>
+      <div class="exhibit-body table-scroll">
+        <table>
+          <thead><tr><th>SKU family</th><th>Role</th><th>Listed price</th><th>Nearest fight</th><th>Proof needed next</th></tr></thead>
+          <tbody>
+            <tr><td><b>Cover Drive 18 Pro / 18 X</b></td><td>Cricket performance spikes and batting shoe; the technical anchor</td><td class="num">&#8377;13,999</td><td>Imported cricket spikes from global brands</td><td>Academy and elite reviews on grip, heat and durability; already worn in matches by Buttler, Rashid Khan, Jitesh Sharma, Padikkal <sup class="cite"><a href="#src-10">10</a></sup></td></tr>
+            <tr><td><b>Boom Rush</b></td><td>Hybrid running and gym trainer; the volume play</td><td class="num">&#8377;9,999</td><td>Nike, adidas, ASICS trainers at parity price</td><td>Independent running reviews; this is the hardest price point to defend on specs alone</td></tr>
+            <tr><td><b>Seam XVIII Signature "Test Red"</b></td><td>Limited collector drop; price equals Kohli's 9,230 Test runs</td><td class="num">&#8377;9,230</td><td>Sneaker resale culture itself</td><td>Published quantities, numbering and zero markdowns, forever</td></tr>
+            <tr><td><b>Seam XVIII OG / Pavilion</b></td><td>Cricket-inspired lifestyle sneaker; where fandom becomes wardrobe</td><td class="num">&#8377;6,999</td><td>Puma and adidas lifestyle lines</td><td>Comfort and crease-resistance content; restock discipline</td></tr>
+            <tr><td><b>Quiet Edge</b></td><td>Women-led retro lifestyle entry point</td><td class="num">&#8377;5,499</td><td>Mass-premium women's sneakers</td><td>Women-athlete seeding, width options, daily-comfort reviews</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="exhibit-note">Prices per official one8 listings and launch coverage [01] [02] [13]. Origin discipline matters: listings show mixed manufacturing origins across SKUs, so the honest claim is "built from India," not "made in India" on every box.</div>
+    </div>
+  </div>
+  <div style="height:40px"></div>
+  <div class="seam thin" aria-hidden="true"></div>
+</section>
+
+<!-- ============ 06 JORDAN ============ -->
+<section id="jordan">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">06</div>
+      <div>
+        <p class="kicker">The benchmark</p>
+        <h2>The Jordan test: copy the machine, not the myth</h2>
+        <p class="lede">Jordan Brand posted $7.3 billion in Nike's fiscal 2025, down 16% in a hard year but still north of 13% of Nike's business, four decades after a $2.5 million rookie deal.<sup class="cite"><a href="#src-14">14</a>&nbsp;<a href="#src-15">15</a></sup> Michael Jordan's royalty stream alone ran to an estimated $300 million last year. That is the ceiling one8 invokes. The useful question is which parts of the machine transfer to Indian cricket, and which parts are American basketball mythology that will not.</p>
+      </div>
+    </div>
+
+    <div class="exhibit reveal">
+      <div class="exhibit-bar"><b>Exhibit 10</b><span>Precondition scorecard: Jordan's machine vs one8 today</span></div>
+      <div class="exhibit-body table-scroll">
+        <table>
+          <thead><tr><th>Mechanic</th><th>How Jordan runs it</th><th>one8's position, July 2026</th><th>Read</th></tr></thead>
+          <tbody>
+            <tr><td><b>Founder legend with product credibility</b></td><td>Signature athlete whose on-court story is inseparable from the shoe</td><td>Kohli, Kroll's most valuable Indian celebrity at $231.1M for a fifth straight cycle, with credibility rooted in sport and discipline rather than film fame <sup class="cite"><a href="#src-16">16</a></sup></td><td class="num"><span class="tag green">In place</span></td></tr>
+            <tr><td><b>One signature product with a story</b></td><td>Air Jordan 1: banned-shoe lore, numbered lineage</td><td>Seam XVIII Test Red priced at his exact run tally; 17 rejected iterations; first pair to his childhood coach <sup class="cite"><a href="#src-10">10</a>&nbsp;<a href="#src-13">13</a></sup></td><td class="num"><span class="tag green">Strong start</span></td></tr>
+            <tr><td><b>Roster beyond the founder</b></td><td>Team Jordan signed while MJ still played</td><td>Mandhana co-creation deal; Cover Drive worn by Buttler, Rashid Khan, Jitesh Sharma, Padikkal; music lane via Aujla and investor Hardy Sandhu <sup class="cite"><a href="#src-10">10</a>&nbsp;<a href="#src-11">11</a></sup></td><td class="num"><span class="tag ochre">Building</span></td></tr>
+            <tr><td><b>Scarcity with records</b></td><td>Published drops, restocks rare, full price protected</td><td>First drop sold out in minutes, but quantities were not published and sell-out handling angered fans <sup class="cite"><a href="#src-8">8</a>&nbsp;<a href="#src-9">9</a></sup></td><td class="num"><span class="tag ochre">Half built</span></td></tr>
+            <tr><td><b>Retro flywheel</b></td><td>Reissues monetise nostalgia on a 10-30 year lag</td><td>Not available yet, and should not be forced. A retro needs match moments and worn-in memory first</td><td class="num"><span class="tag red">Too early</span></td></tr>
+            <tr><td><b>Global distribution engine</b></td><td>Nike's worldwide machine from day one</td><td>US named as first export market within 12-15 months, then UK, Australia, South Africa; diaspora is the beachhead <sup class="cite"><a href="#src-3">3</a></sup></td><td class="num"><span class="tag red">Unproven</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="exhibit-note">Honest disanalogy: Jordan launched inside a distribution giant; one8 launched inside a startup that owns a factory. one8 trades Nike's reach for margin control and speed. That is a different machine, closer to a vertically integrated house than to a sub-brand.</div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card reveal">
+        <span class="smono">Port correctly</span>
+        <h3>The India translation table</h3>
+        <p><strong>Basketball origin</strong> becomes cricket performance: batting grip, spikes and training built for heat, dust and Indian turf. <strong>The Jumpman</strong> becomes the 18 monogram and seam detailing, held to a strict memory structure rather than logo spam. <strong>Team Jordan</strong> becomes cricketers, women athletes and academy prospects signed while the founder is still present. <strong>Retro culture</strong> waits until specific innings and tours have earned reissue meaning.</p>
+      </div>
+      <div class="card red reveal">
+        <span class="smono">The succession clock</span>
+        <h3>The founder is 37 and two formats retired</h3>
+        <p>Kohli left T20 internationals in 2024 and Tests in May 2025, and told the launch audience a comeback is closed: "I would rather undersell. I am done with it."<sup class="cite"><a href="#src-13">13</a></sup> The ODI window is finite. Jordan Brand solved founder retirement with a roster built years in advance. one8's Mandhana signing is the right first move; the case's base scenario assumes at least three more athlete faces carrying campaigns by FY28, or founder concentration becomes the top risk on the register.</p>
+      </div>
+    </div>
+  </div>
+  <div style="height:40px"></div>
+  <div class="seam thin" aria-hidden="true"></div>
+</section>
+
+<!-- ============ 07 STRATEGY ============ -->
+<section id="strategy">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">07</div>
+      <div>
+        <p class="kicker">Strategic choices</p>
+        <h2>Seven calls that make the strategy sharp</h2>
+        <p class="lede">A premium sports brand cannot be a collection of good ideas. These are the hard choices, stated so they can be wrong.</p>
+      </div>
+    </div>
+
+    <div class="exhibit reveal">
+      <div class="exhibit-bar"><b>Exhibit 11</b><span>Where to play, how to win</span></div>
+      <div class="exhibit-body">
+        <ol class="rlist">
+          <li><div><h3>Win cricket footwear before anything else</h3><p>Cover Drive is the credibility engine. Apparel follows footwear, and lifestyle supports the story rather than becoming the centre. The moment lifestyle leads, one8 rejoins the celebrity-merch category it just escaped.</p></div></li>
+          <li><div><h3>Own premium India before claiming global</h3><p>The US, UK and Australia rollouts announced for 12-15 months out are diaspora tests, not proof of a global brand.<sup class="cite"><a href="#src-3">3</a></sup> Treat them as learning markets with capped inventory until India repeat rates clear the gates in Section 10.</p></div></li>
+          <li><div><h3>Run women's as a growth engine, not a side launch</h3><p>Mandhana's product co-creation and one8 Yoga give the brand two women-led franchises at birth.<sup class="cite"><a href="#src-11">11</a>&nbsp;<a href="#src-12">12</a></sup> Fund fit depth, width options and women-athlete seeding at the same intensity as the men's hero line.</p></div></li>
+            <li><div><h3>Make Sportsyard the controlled retail lab</h3><p>Use stores for trial, exchange, sizing education and athlete sessions before stock display. The first store's two-month path to profitability earns the next ten; one8 shop-in-shops should ride that footprint before standalone stores.<sup class="cite"><a href="#src-7">7</a></sup></p></div></li>
+          <li><div><h3>Build a public product-proof machine</h3><p>Academy players, runners and trainers test the shoes on camera before paid celebrity posts. Premium pricing survives only when the proof is visible and independent.</p></div></li>
+          <li><div><h3>Keep the 18 line sacred</h3><p>Numbered pairs, published quantities, rare restocks and zero markdowns on hero drops. One panic discount on the Test Red destroys the collector logic that the &#8377;9,230 price created.</p></div></li>
+          <li><div><h3>Treat service as brand media</h3><p>Fast exchanges, honest sizing guidance, WhatsApp-grade support and a visible recovery program for Premiere attendees who hit friction. For a founder brand, a refund handled well is a campaign asset.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <div style="height:40px"></div>
+</section>
+
+<!-- ============ 08 MODEL (NIGHT) ============ -->
+<div class="seam" aria-hidden="true"></div>
+<section id="model" class="night">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">08</div>
+      <div>
+        <p class="kicker">Scenario model &middot; FY27-FY31</p>
+        <h2>Ambition with gates: the &#8377;2,100 crore question</h2>
+        <p class="lede">one8 discloses no revenue yet, so this model is built forward from public anchors: the price ladder, the platform's capacity, and what comparable brands actually achieved. All outputs are the author's estimates. Toggle the scenario; every figure below updates.</p>
+      </div>
+    </div>
+
+    <div class="scenario" role="tablist" aria-label="Scenario selector">
+      <button type="button" role="tab" data-sc="bear" aria-selected="false">Bear</button>
+      <button type="button" role="tab" data-sc="base" class="active" aria-selected="true">Base</button>
+      <button type="button" role="tab" data-sc="bull" aria-selected="false">Bull</button>
+    </div>
+
+    <div class="grid g3">
+      <div class="card red kpi reveal"><div class="v red" id="kRev">&#8377;2,100 Cr</div><div class="l">FY31 revenue, retail value</div><div class="n" id="kRevN">Roughly Campus Activewear's current scale plus 20%, reached in five years instead of fifteen. Aggressive, and gated.</div></div>
+      <div class="card kpi reveal"><div class="v" id="kBE">FY30</div><div class="l">EBITDA breakeven year</div><div class="n" id="kBEN">Service recovery, athlete roster and review infrastructure are funded up front; profitability is deliberately deferred.</div></div>
+      <div class="card green kpi reveal"><div class="v green" id="kCust">4.5M</div><div class="l">Active customers by FY31</div><div class="n" id="kCustN">At a blended AOV near &#8377;2,800 and repeat rates that must reach ~40%. Customer count, not GMV, is the honest scale metric.</div></div>
+    </div>
+
+    <div class="exhibit reveal">
+      <div class="exhibit-bar"><b>Exhibit 12</b><span>Revenue build by category, &#8377; crore</span></div>
+      <div class="exhibit-body"><div class="chart-box"><canvas id="chartRev" aria-label="Stacked bar chart of modelled one8 revenue by category, FY27 to FY31"></canvas></div></div>
+      <div class="exhibit-note" id="revNote">Base case: cricket performance stays the credibility anchor while training and lifestyle carry volume; women's and yoga scale from FY28 as Mandhana and one8 Yoga lines mature. Illustrative consultant estimates.</div>
+    </div>
+
+    <div class="grid g23">
+      <div class="exhibit reveal" style="margin:0">
+        <div class="exhibit-bar"><b>Exhibit 13</b><span>EBITDA margin path, %</span></div>
+        <div class="exhibit-body"><div class="chart-box" style="height:300px"><canvas id="chartEbitda" aria-label="Line chart of modelled EBITDA margin by scenario"></canvas></div></div>
+        <div class="exhibit-note">Losses front-loaded by design: proof seeding, service build and inventory buffers precede scale. The gross-margin assumption (50-56%) reflects owned manufacturing; the risk is markdowns, which the strategy forbids on hero lines.</div>
+      </div>
+      <div class="exhibit reveal" style="margin:0">
+        <div class="exhibit-bar"><b>Exhibit 14</b><span>Assumptions that carry the model</span></div>
+        <div class="exhibit-body table-scroll">
+          <table id="assumpTable">
+            <thead><tr><th>Driver</th><th>FY27</th><th>FY31</th></tr></thead>
+            <tbody>
+              <tr><td><b>Active customers</b></td><td class="num" id="aC27">0.7M</td><td class="num" id="aC31">4.5M</td></tr>
+              <tr><td><b>Blended AOV</b></td><td class="num" id="aA27">&#8377;2,550</td><td class="num" id="aA31">&#8377;2,800</td></tr>
+              <tr><td><b>180-day repeat rate</b></td><td class="num" id="aR27">18%</td><td class="num" id="aR31">40%</td></tr>
+              <tr><td><b>Gross margin</b></td><td class="num" id="aG27">50%</td><td class="num" id="aG31">54%</td></tr>
+              <tr><td><b>Paid marketing / revenue</b></td><td class="num" id="aM27">28%</td><td class="num" id="aM31">15%</td></tr>
+              <tr><td><b>Cumulative funding need</b></td><td class="num" colspan="2" id="aF">~&#8377;550 Cr through breakeven</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="exhibit-note">Sanity anchors: Puma India took ~18 years to &#8377;3,900 Cr under the same operator [05]; Campus reached &#8377;1,770 Cr as a mass brand [07]. The base case makes one8 a top-four Indian sportswear player by FY31. That is the ambition being priced, and it fails without the repeat-rate line.</div>
+      </div>
+    </div>
+
+    <div class="exhibit reveal">
+      <div class="exhibit-bar"><b>Exhibit 15</b><span>Scenario summary and board action</span></div>
+      <div class="exhibit-body table-scroll">
+        <table>
+          <thead><tr><th>Case</th><th>FY31 revenue</th><th>Breakeven</th><th>What drives it</th><th>Board action</th></tr></thead>
+          <tbody>
+            <tr><td><b>Bear</b></td><td class="num">&#8377;1,050 Cr</td><td class="num">FY31+</td><td>Hype fades, fit issues lift returns, second launch stumbles, retail rollout slows</td><td>Protect cash, cut store plan, concentrate on cricket hero line and profitable lifestyle SKUs</td></tr>
+            <tr><td><b>Base</b></td><td class="num">&#8377;2,100 Cr</td><td class="num">FY30</td><td>Reviews hold at premium prices, membership drives repeat, Sportsyard converts trial</td><td>Scale stores strictly by proof gate; add roster athletes; fund working capital with discipline</td></tr>
+            <tr><td><b>Bull</b></td><td class="num">&#8377;3,400 Cr</td><td class="num">FY29</td><td>Cover Drive wins academy trust nationally, diaspora demand ignites, a roster athlete breaks out</td><td>Accelerate US, UK and Australia entries while keeping hero supply capped</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="exhibit-note">Method: revenue = active customers &times; blended AOV &times; purchase frequency, built by category; cost structure reflects a premium D2C-plus-retail hybrid with owned manufacturing. Full method notes in Section 11.</div>
+    </div>
+  </div>
+  <div style="height:40px"></div>
+</section>
+<div class="seam" aria-hidden="true"></div>
+
+<!-- ============ 09 RISK ============ -->
+<section id="risk">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">09</div>
+      <div>
+        <p class="kicker">Pre-mortem</p>
+        <h2>Where this dies, and what prevents it</h2>
+        <p class="lede">The largest risk is no longer awareness. It is the gap between fan demand and operating quality, and the Kohli portfolio itself supplies the cautionary evidence: One8 Commune's Bengaluru closure and Wrogn's plateau both show the name alone does not carry a business.<sup class="cite"><a href="#src-17">17</a></sup></p>
+      </div>
+    </div>
+
+    <div class="matrix-wrap">
+      <div class="exhibit reveal" style="margin:0">
+        <div class="exhibit-bar"><b>Exhibit 16</b><span>Risk matrix: likelihood vs impact</span></div>
+        <div class="exhibit-body">
+          <svg viewBox="0 0 520 460" role="img" aria-label="Two by two risk matrix plotting six risks by likelihood and impact" style="width:100%;height:auto">
+            <rect x="70" y="20" width="210" height="190" fill="#F2EFE6"/>
+            <rect x="280" y="20" width="210" height="190" fill="#F6D7DC"/>
+            <rect x="70" y="210" width="210" height="190" fill="#FAF8F2"/>
+            <rect x="280" y="210" width="210" height="190" fill="#F2EFE6"/>
+            <rect x="70" y="20" width="420" height="380" fill="none" stroke="#1A160F" stroke-width="1.5"/>
+            <line x1="280" y1="20" x2="280" y2="400" stroke="#CFC8B4" stroke-width="1"/>
+            <line x1="70" y1="210" x2="490" y2="210" stroke="#CFC8B4" stroke-width="1"/>
+            <text x="30" y="120" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.5" fill="#7A7365" transform="rotate(-90 30 120)">HIGH IMPACT</text>
+            <text x="30" y="330" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.5" fill="#7A7365" transform="rotate(-90 30 330)">LOW IMPACT</text>
+            <text x="130" y="428" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.5" fill="#7A7365">LOW LIKELIHOOD</text>
+            <text x="300" y="428" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.5" fill="#7A7365">HIGH LIKELIHOOD</text>
+            <g font-family="Archivo, sans-serif" font-weight="700" font-size="12.5" fill="#1A160F">
+              <circle cx="392" cy="70" r="7" fill="#A6192E"/><text x="404" y="60">R1 Event trust debt</text><text x="404" y="76" font-size="10.5" font-weight="400" fill="#4C463B">already incurred</text>
+              <circle cx="330" cy="120" r="7" fill="#A6192E"/><text x="342" y="112">R2 Quality at premium price</text>
+              <circle cx="180" cy="82" r="7" fill="#7C0F21"/><text x="192" y="74">R3 Founder concentration</text><text x="192" y="90" font-size="10.5" font-weight="400" fill="#4C463B">low now, rises with time</text>
+              <circle cx="352" cy="176" r="7" fill="#A87E24"/><text x="364" y="180">R4 Working capital drag</text>
+              <circle cx="160" cy="250" r="7" fill="#2F5B41"/><text x="172" y="244">R5 Incumbent response</text><text x="172" y="260" font-size="10.5" font-weight="400" fill="#4C463B">slow in cricket specifics</text>
+              <circle cx="318" cy="268" r="7" fill="#A87E24"/><text x="330" y="272">R6 Channel conflict</text>
+            </g>
+          </svg>
+        </div>
+        <div class="exhibit-note">Positions are the author's judgment. R1 and R2 sit in the act-now quadrant; R3 is the slow-burn risk the roster strategy exists to defuse.</div>
+      </div>
+
+      <div class="exhibit reveal" style="margin:0">
+        <div class="exhibit-bar"><b>Exhibit 17</b><span>Mitigation register</span></div>
+        <div class="exhibit-body table-scroll">
+          <table>
+            <thead><tr><th>Risk</th><th>Mitigation</th></tr></thead>
+            <tbody>
+              <tr><td><b>R1 &middot; Event trust debt</b></td><td>Public ops reset, recovery credits for Premiere attendees, smaller second drop with timed entry and offline payment rails</td></tr>
+              <tr><td><b>R2 &middot; Quality at premium price</b></td><td>Published test content, independent reviews, clear warranty, exchanges closed inside 72 hours</td></tr>
+              <tr><td><b>R3 &middot; Founder concentration</b></td><td>Roster calendar (Mandhana first), academy athlete program, product stories that work without Kohli in frame</td></tr>
+              <tr><td><b>R4 &middot; Working capital</b></td><td>Smaller hero drops, conservative store rollout, demand planning on core SKUs, return-reason tracking by size</td></tr>
+              <tr><td><b>R5 &middot; Incumbent response</b></td><td>Move fast on cricket-specific product where global brands are slow; avoid spend battles they win by default</td></tr>
+              <tr><td><b>R6 &middot; Channel conflict</b></td><td>Clear lane discipline: D2C for heroes, District for access drops, marketplaces only for proven core lines</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="exhibit-note">One risk deliberately excluded: awareness. The Premiere retired it. Every rupee once earmarked for reach should now buy trust.</div>
+      </div>
+    </div>
+  </div>
+  <div style="height:40px"></div>
+  <div class="seam thin" aria-hidden="true"></div>
+</section>
+
+<!-- ============ 10 PLAN ============ -->
+<section id="plan">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">10</div>
+      <div>
+        <p class="kicker">Execution</p>
+        <h2>The 100-day agenda, and the gates that pace it</h2>
+        <p class="lede">Post-launch work should look boring from the outside. That is the point. The brand has attention; the next quarter buys trust.</p>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="exhibit reveal" style="margin:0">
+        <div class="exhibit-bar"><b>Exhibit 18</b><span>Four sprints</span></div>
+        <div class="exhibit-body">
+          <div class="timeline">
+            <div class="tl"><span class="d">Days 0-14</span><h3>Clear the trust debt</h3><p>Publish delivery dates, open a priority support lane, issue coded recovery credits for event friction, fix refunds and exchanges, log every sizing complaint.</p></div>
+            <div class="tl"><span class="d">Days 15-30</span><h3>Build public product proof</h3><p>Seed Cover Drive and Boom Rush into cricket academies, gyms and running clubs. Capture unpolished review content. Track return reasons by size and use case.</p></div>
+            <div class="tl"><span class="d">Days 31-60</span><h3>Run a controlled second drop</h3><p>Smaller quantity, published openly. Timed windows, waitlist priority for first-drop losers, offline validation, store pickup slots. No live crowd stress.</p></div>
+            <div class="tl"><span class="d">Days 61-100</span><h3>Convert buyers to members</h3><p>Launch the one8 club on the Founding 5000: early access, exchange priority, academy sessions, run clubs. Owned CRM before retail scale.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="exhibit reveal" style="margin:0">
+        <div class="exhibit-bar"><b>Exhibit 19</b><span>Proof gates before any scaling decision</span></div>
+        <div class="exhibit-body table-scroll">
+          <table>
+            <thead><tr><th>Gate</th><th>Threshold</th><th>Unlocks</th></tr></thead>
+            <tbody>
+              <tr><td><b>On-time shipment</b></td><td class="num">&#8805; 95%</td><td>Next hype drop</td></tr>
+              <tr><td><b>Exchange close time</b></td><td class="num">&lt; 72 hrs</td><td>Marketplace listings</td></tr>
+              <tr><td><b>Footwear return rate</b></td><td class="num">&#8804; 12%</td><td>Inventory scale-up</td></tr>
+              <tr><td><b>180-day repeat purchase</b></td><td class="num">&#8805; 22%</td><td>Store expansion beyond Sportsyard</td></tr>
+              <tr><td><b>Hero-line markdown</b></td><td class="num">0%</td><td>Retro and reissue rights, years out</td></tr>
+              <tr><td><b>Premiere-attendee NPS</b></td><td class="num">Positive</td><td>The next large-format event</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="exhibit-note">Gates are the author's proposal. The discipline they encode: retail expansion waits for the fit, return and review loop; every operational flaw gets more expensive with each new store.</div>
+      </div>
+    </div>
+  </div>
+  <div style="height:40px"></div>
+  <div class="seam thin" aria-hidden="true"></div>
+</section>
+
+<!-- ============ 11 DATA ROOM ============ -->
+<section id="room">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">11</div>
+      <div>
+        <p class="kicker">Deliverables</p>
+        <h2>Same numbers, four formats</h2>
+        <p class="lede">Everything below is driven by one scenario library: the same bear, base and bull assumptions that power the interactive model in Section 08. Change a number in the spreadsheet and you can trace it through the deck, the memo and the dashboard. Nothing is quoted from memory; everything reconciles.</p>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card red reveal">
+        <span class="smono">Live &middot; HTML</span>
+        <h3>Operating dashboard</h3>
+        <p>A night-mode cockpit for the case: cash runway against the &#8377;765 crore raised, revenue bridge, category mix, unit economics, a 7&times;7 repeat-rate &times; AOV sensitivity grid and the six proof gates, all switchable across bear, base and bull.</p>
+        <p style="margin-top:14px"><a class="btn solid" href="dashboard.html">Open the dashboard</a></p>
+      </div>
+      <div class="card green reveal">
+        <span class="smono">Download &middot; XLSX</span>
+        <h3>Financial model</h3>
+        <p>Ten sheets, 498 live formulas, zero hardcoded outputs. One yellow switch cell drives every scenario. Market sizing, revenue build, P&amp;L and cash, unit economics, sensitivity grids and a source register with all 26 references.</p>
+        <p style="margin-top:14px"><a class="btn" href="assets/one8-financial-model.xlsx" download>Download the model</a></p>
+      </div>
+      <div class="card ochre reveal">
+        <span class="smono">View &middot; PDF / Download &middot; PPTX</span>
+        <h3>Board deck</h3>
+        <p>Sixteen slides in MBB house style: action titles, one exhibit per slide, native editable charts and per-slide source tags. Covers the deal, the platform, the market, the Jordan test, the seven calls, the model and the risk matrix.</p>
+        <p style="margin-top:14px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="assets/one8-board-deck.pdf" target="_blank" rel="noopener noreferrer">View the deck PDF</a><a class="btn" href="assets/one8-board-deck.pptx" download>Download the deck</a></p>
+      </div>
+      <div class="card reveal">
+        <span class="smono">Read &middot; PDF</span>
+        <h3>Executive memo</h3>
+        <p>Two pages for the reader with ten minutes: the verdict, three judgments, the scenario table, what the model turns on, where the thesis dies and what would change the call. Written to stand alone without the site.</p>
+        <p style="margin-top:14px"><a class="btn" href="assets/one8-executive-memo.pdf" target="_blank" rel="noopener noreferrer">View the memo PDF</a></p>
+      </div>
+    </div>
+    <div class="exhibit-note">The dashboard opens in the browser. The spreadsheet and deck still download for offline review, while the deck PDF and memo open in new tabs for quick reading.</div>
+  </div>
+  <div style="height:40px"></div>
+  <div class="seam thin" aria-hidden="true"></div>
+</section>
+
+<!-- ============ 12 SOURCES ============ -->
+<section id="sources">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">12</div>
+      <div>
+        <p class="kicker">Method &amp; source room</p>
+        <h2>Every number has a home</h2>
+        <p class="lede">Facts come from the numbered public sources below. Forecasts, scenario outputs, implied valuations and all strategy calls are the author's original estimates. Where sources conflict, the case says so and uses ranges.</p>
+      </div>
+    </div>
+
+    <div class="grid g3" style="margin-bottom:36px">
+      <div class="card reveal"><span class="smono">Research cut</span><p>Official one8 releases and listings, deal reporting and filings coverage, Agilitas funding coverage, launch and post-event reporting, Nike investor disclosures, celebrity brand valuation reports, and India market estimates from multiple research houses.</p></div>
+      <div class="card reveal"><span class="smono">Forecast logic</span><p>Revenue built as customers &times; blended AOV &times; frequency by category. Cost structure reflects a premium D2C-plus-retail hybrid with owned manufacturing. Scenarios differ on repeat rate, return rate and rollout pace, not on optimism.</p></div>
+      <div class="card red reveal"><span class="smono">Disclaimer</span><p>Independent, unaffiliated case study for portfolio purposes. Not commissioned by, endorsed by or connected to one8, Virat Kohli, Agilitas Sports, District, Zomato or any entity named. All trademarks belong to their owners. Not investment advice.</p></div>
+    </div>
+
+    <div class="srcs">
+      <div class="src" id="src-1"><div><b>one8 official launch release</b><p>Access-commerce format with District, Global Premiere details, Seam and Cover Drive franchises, Bandra-Worli Sea Link projection.</p><a href="https://one8.com/blogs/news/agilitas-backed-one8-by-virat-kohli-and-district-introduce-india-s-first-fandom-led-access-commerce-drop" target="_blank" rel="noopener">one8.com &#8599;</a></div></div>
+      <div class="src" id="src-2"><div><b>Storyboard18: co-founder debut &amp; brand history</b><p>one8's 2017 origin inside Puma, category expansions, and Kohli's June 2026 co-founder framing.</p><a href="https://www.storyboard18.com/brand-makers/virat-kohli-invites-fans-to-one8-global-premiere-as-brand-enters-new-independent-phase-100049.htm" target="_blank" rel="noopener">storyboard18.com &#8599;</a></div></div>
+      <div class="src" id="src-3"><div><b>Business Standard / Outlook Business: the deal</b><p>Agilitas acquires one8; &#8377;40 crore investment; 1.94% CCPS per filings; exclusivity; US-first global rollout in 12-15 months.</p><a href="https://www.business-standard.com/industry/news/agilitas-sports-buys-virat-kohli-s-one8-cricketer-joins-as-investor-125120801235_1.html" target="_blank" rel="noopener">business-standard.com &#8599;</a></div></div>
+      <div class="src" id="src-4"><div><b>SportsPro: the declined Puma renewal</b><p>Puma reportedly offered Kohli a &#8377;300 crore (about $33.4M) renewal, which he turned down for the Agilitas equity path.</p><a href="https://www.sportspro.com/news/finance-investment/virat-kohli-agilitas-one8-investment-puma-december-2025/" target="_blank" rel="noopener">sportspro.com &#8599;</a></div></div>
+      <div class="src" id="src-5"><div><b>SGI Europe: platform detail</b><p>Mochiko client roster and capacity, Lotto license scope, Ganguly's Puma India record, Richard Zartman appointment, Mochiko revenue trajectory.</p><a href="https://www.sgieurope.com/corporate/virat-kohli-invests-in-agilitas-sports/118518.article" target="_blank" rel="noopener">sgieurope.com &#8599;</a></div></div>
+      <div class="src" id="src-6"><div><b>Entrackr / Inc42: June 2026 funding</b><p>&#8377;225 crore round (&#8377;200 Cr Nexus follow-on, &#8377;25 Cr Rainmatter); prior &#8377;400 Cr Convergent and &#8377;100 Cr Nexus rounds; use of proceeds.</p><a href="https://entrackr.com/news/agilitas-sports-raises-rs-225-cr-from-nexus-venture-partners-and-rainmatter-11902304" target="_blank" rel="noopener">entrackr.com &#8599;</a></div></div>
+      <div class="src" id="src-7"><div><b>YourStory / BW Disrupt: platform financials</b><p>Mochiko revenue &#8377;642 Cr (FY23) to &#8377;1,350 Cr (FY26); Sportsyard profitable in two months, ten stores planned; strategic investor roster including Anushka Sharma, Yuvraj Singh, Hardy Sandhu, Abhishek Sharma and 58 employees; e-commerce target 25-30% of revenue.</p><a href="https://yourstory.com/2026/06/agilitas-gets-225-crore-funding-nexus-venture-rainmatter-zerodha" target="_blank" rel="noopener">yourstory.com &#8599;</a></div></div>
+      <div class="src" id="src-8"><div><b>Indian Retailer / launch coverage</b><p>District pre-booking mechanics, minutes-to-sell-out, buyer cities, Ganguly and Ganjoo statements, product collection detail.</p><a href="https://www.indianretailer.com/brandlicense/archives/news/virat-kohlis-one8-unveils-sneaker-collection-district-platform.n5477" target="_blank" rel="noopener">indianretailer.com &#8599;</a></div></div>
+      <div class="src" id="src-9"><div><b>SNKRS Cart / Images BoF: event readout</b><p>Founding 5000 and 5,000+ attendance, Karan Aujla performance, Masaba runway, access-commerce analysis, fan backlash including the "rage bait" post, QR scan-once design.</p><a href="https://www.imagesbof.in/from-virat-kohli-to-one8-how-agilitas-is-building-indias-most-ambitious-sports-fashion-brand/" target="_blank" rel="noopener">imagesbof.in &#8599;</a></div></div>
+      <div class="src" id="src-10"><div><b>one8 / Passionate in Marketing: product &amp; athletes</b><p>Cover Drive 18 worn by Jitesh Sharma, Jos Buttler, Devdutt Padikkal and Rashid Khan; Kohli's IPL 2026 on-field debut of the silhouette; coach Rajkumar Sharma gift.</p><a href="https://www.passionateinmarketing.com/one8s-debut-shoe-drop-sells-out-in-minutes-on-district-draws-buyers-from-across-india/" target="_blank" rel="noopener">passionateinmarketing.com &#8599;</a></div></div>
+      <div class="src" id="src-11"><div><b>Social Samosa: Mandhana signing</b><p>Smriti Mandhana as one8 ambassador and product co-creation partner for the women's performance category, April 2026.</p><a href="https://www.socialsamosa.com/industry-updates/agilitas-smriti-mandhana-brand-ambassador-one8-11722084" target="_blank" rel="noopener">socialsamosa.com &#8599;</a></div></div>
+      <div class="src" id="src-12"><div><b>Inc42: Anushka Sharma &amp; one8 Yoga</b><p>Anushka Sharma joins as strategic investor and co-creator of the one8 Yoga activewear line, launched alongside the Premiere.</p><a href="https://inc42.com/buzz/agilitas-nets-%E2%82%B9225-cr-from-nexus-rainmatter-to-scale-manufacturing-retail-presence/" target="_blank" rel="noopener">inc42.com &#8599;</a></div></div>
+      <div class="src" id="src-13"><div><b>Yahoo Sports: the &#8377;9,230 story</b><p>Test Red priced at Kohli's exact Test run tally, the rejected &#8377;10,000 MRP symbolism, 17 rejected iterations, and the "I would rather undersell" comeback answer.</p><a href="https://sports.yahoo.com/articles/am-done-virat-kohli-shuts-135125782.html" target="_blank" rel="noopener">sports.yahoo.com &#8599;</a></div></div>
+      <div class="src" id="src-14"><div><b>Sportico: Jordan Brand FY25</b><p>Jordan Brand revenue of $7.3 billion in Nike's fiscal 2025, down 16%, after doubling between 2020 and 2024.</p><a href="https://www.sportico.com/business/commerce/2025/nike-jordan-brand-revenue-declines-1234858242/" target="_blank" rel="noopener">sportico.com &#8599;</a></div></div>
+      <div class="src" id="src-15"><div><b>Nike FY2025 10-K &amp; royalty analyses</b><p>Nike results context; analyst estimates of Michael Jordan's ~5% royalty, roughly $300M in 2024 earnings and ~$2.35B cumulative since 1984.</p><a href="https://s1.q4cdn.com/806093406/files/doc_financials/2025/ar/Nike-Inc-2025_10K.pdf" target="_blank" rel="noopener">nike 10-K (PDF) &#8599;</a></div></div>
+      <div class="src" id="src-16"><div><b>Kroll Celebrity Brand Valuation</b><p>Kohli ranked India's most valuable celebrity brand at $231.1M, ahead of Ranveer Singh ($170.7M) and Shah Rukh Khan ($145.7M).</p><a href="https://www.crictracker.com/cricket-appeal/virat-kohlis-brand-value-in-2025/" target="_blank" rel="noopener">coverage via crictracker &#8599;</a></div></div>
+      <div class="src" id="src-17"><div><b>Storyboard18: the Kohli portfolio</b><p>One8 Commune Bengaluru closure over roughly &#8377;2 crore in dues, Wrogn's struggles, and the wider brand portfolio including Vault, FC Goa and Rage Coffee.</p><a href="https://www.storyboard18.com/brand-makers/what-brands-does-virat-kohli-own-a-complete-list-of-his-businesses-and-investments-102574.htm" target="_blank" rel="noopener">storyboard18.com &#8599;</a></div></div>
+      <div class="src" id="src-18"><div><b>Grabon / industry estimate: narrow market</b><p>India sports apparel at roughly $0.9B in 2025, crossing $1B in 2026 on this definition; brand revenue comparisons.</p><a href="https://www.grabon.in/indulge/tech/sports-apparel-market-india/" target="_blank" rel="noopener">grabon.in &#8599;</a></div></div>
+      <div class="src" id="src-19"><div><b>Modaknits / broad market estimates</b><p>Broader sportswear-and-athleisure framings exceeding $8B annually with double-digit growth; illustrates definitional spread.</p><a href="https://modaknits.com/how-big-is-the-sports-apparel-market-in-india/" target="_blank" rel="noopener">modaknits.com &#8599;</a></div></div>
+      <div class="src" id="src-20"><div><b>Exponential Compass: competitor revenues</b><p>Decathlon &#8377;4,133 Cr; Puma &#8377;3,274 Cr and 570+ stores; adidas ~&#8377;3,114 Cr; Nike &#8377;1,380 Cr; Technosport &#8377;436 Cr; BlissClub run rate; market structure analysis.</p><a href="https://exponentialcompass.substack.com/p/nike-is-the-worlds-biggest-sportswear" target="_blank" rel="noopener">exponentialcompass &#8599;</a></div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <p class="kicker" style="margin-bottom:14px">The 18 Playbook</p>
+      <p>An independent strategy case on one8 World, researched and written from public sources in July 2026. Built as a portfolio project to demonstrate market research, deal analysis, financial modelling and structured strategic argument. Replace this line with your name and contact links before publishing.</p>
+    </div>
+    <div>
+      <p class="smono" style="margin-bottom:12px">Colophon</p>
+      <p>Single-file HTML, no build step, deployable on GitHub Pages. Type: Archivo, Newsreader, IBM Plex Mono. Charts: Chart.js. All diagrams are original SVG. No affiliation with any brand named. Companion files: an operating dashboard (dashboard.html), a ten-sheet Excel model, a sixteen-slide board deck and a two-page memo, all in the data room and all built on the same scenario library.</p>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div id="mq">Attention proved &middot; Operations exposed &middot; Cricket first &middot; Training earns reviews &middot; Lifestyle carries the story &middot; Zero markdowns on heroes &middot; Repeat purchase decides everything &middot;&nbsp;</div></div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- palette ---------- */
+  var C = {ink:"#1A160F", crimson:"#A6192E", crimsonSoft:"#D9505F", green:"#2F5B41", greenSoft:"#7FBF97", ochre:"#A87E24", ochreSoft:"#D8B05E", muted:"#7A7365", hair:"#E3DECF", nightHair:"#3A3225", nightText:"#F1EBDD", nightMuted:"#A79C86"};
+
+  /* ---------- scroll progress ---------- */
+  var prog = document.getElementById("progress");
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+  }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  /* ---------- nav active state ---------- */
+  var links = document.querySelectorAll(".topnav a");
+  var map = {};
+  links.forEach(function(a){ map[a.getAttribute("href").slice(1)] = a; });
+  var secObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting && map[e.target.id]){
+        links.forEach(function(a){ a.classList.remove("active"); });
+        map[e.target.id].classList.add("active");
+      }
+    });
+  }, {rootMargin:"-30% 0px -60% 0px"});
+  document.querySelectorAll("section[id]").forEach(function(s){ secObs.observe(s); });
+
+  /* ---------- reveal on scroll ---------- */
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce){
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var rObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); rObs.unobserve(e.target); } });
+    }, {threshold:.12});
+    document.querySelectorAll(".reveal").forEach(function(el){ rObs.observe(el); });
+  }
+
+  /* ---------- charts ---------- */
+  if(typeof Chart !== "undefined"){
+    Chart.defaults.font.family = "'IBM Plex Mono', monospace";
+    Chart.defaults.font.size = 11;
+
+    /* competitor chart */
+    var compCtx = document.getElementById("chartComp");
+    if(compCtx){
+      new Chart(compCtx, {
+        type:"bar",
+        data:{
+          labels:["Decathlon India","Puma India","adidas India","Campus (FY26)","Nike India","Agilitas mfg arm","Reebok (ABFRL)","Technosport"],
+          datasets:[{
+            data:[4133,3274,3114,1770,1380,1350,450,436],
+            backgroundColor:["#7A7365","#7A7365","#7A7365","#7A7365","#7A7365","#A6192E","#7A7365","#7A7365"],
+            borderRadius:2, maxBarThickness:44
+          }]
+        },
+        options:{
+          responsive:true, maintainAspectRatio:false,
+          plugins:{ legend:{display:false},
+            tooltip:{callbacks:{label:function(c){ return "\u20B9" + c.parsed.y.toLocaleString("en-IN") + " Cr"; }}}
+          },
+          scales:{
+            x:{grid:{display:false}, ticks:{color:C.muted, maxRotation:38, minRotation:0}},
+            y:{grid:{color:C.hair}, ticks:{color:C.muted, callback:function(v){ return "\u20B9" + v.toLocaleString("en-IN"); }}, title:{display:true, text:"\u20B9 crore", color:C.muted}}
+          }
+        }
+      });
+    }
+
+    /* scenario data */
+    var YEARS = ["FY27","FY28","FY29","FY30","FY31"];
+    var SC = {
+      bear:{
+        cricket:[70,110,150,185,220], training:[60,105,160,215,270], lifestyle:[80,140,210,280,350], womens:[30,60,100,150,210],
+        ebitda:[-34,-22,-13,-6,-1],
+        kRev:"\u20B91,050 Cr", kBE:"FY31+", kCust:"2.6M",
+        kRevN:"Hype fades and fit issues lift returns. Still a real business, but the global story stalls and the store plan gets cut.",
+        kBEN:"Breakeven slips beyond the window. Cash protection becomes the board agenda.",
+        kCustN:"Repeat rate stalls near 28%. The membership motion never compounds.",
+        aC27:"0.55M", aC31:"2.6M", aA27:"\u20B92,450", aA31:"\u20B92,600", aR27:"15%", aR31:"28%", aG27:"48%", aG31:"51%", aM27:"30%", aM31:"20%", aF:"~\u20B9700 Cr and still open",
+        note:"Bear case: awareness stays high but conversion to repeat purchase disappoints; lifestyle carries an outsized share, which caps pricing power."
+      },
+      base:{
+        cricket:[110,190,280,380,480], training:[90,180,300,430,560], lifestyle:[120,230,360,500,640], womens:[45,110,210,320,420],
+        ebitda:[-28,-15,-6,1,7],
+        kRev:"\u20B92,100 Cr", kBE:"FY30", kCust:"4.5M",
+        kRevN:"Roughly Campus Activewear's current scale plus 20%, reached in five years instead of fifteen. Aggressive, and gated.",
+        kBEN:"Service recovery, athlete roster and review infrastructure are funded up front; profitability is deliberately deferred.",
+        kCustN:"At a blended AOV near \u20B92,800 and repeat rates that must reach ~40%. Customer count, not GMV, is the honest scale metric.",
+        aC27:"0.7M", aC31:"4.5M", aA27:"\u20B92,550", aA31:"\u20B92,800", aR27:"18%", aR31:"40%", aG27:"50%", aG31:"54%", aM27:"28%", aM31:"15%", aF:"~\u20B9550 Cr through breakeven",
+        note:"Base case: cricket performance stays the credibility anchor while training and lifestyle carry volume; women's and yoga scale from FY28 as Mandhana and one8 Yoga lines mature. Illustrative consultant estimates."
+      },
+      bull:{
+        cricket:[150,280,430,600,760], training:[130,270,470,690,900], lifestyle:[160,320,520,740,940], womens:[70,180,350,560,800],
+        ebitda:[-22,-9,2,8,12],
+        kRev:"\u20B93,400 Cr", kBE:"FY29", kCust:"6.8M",
+        kRevN:"Passes Puma India's current reported scale within five years. Requires a breakout athlete and diaspora ignition on top of flawless ops.",
+        kBEN:"Early profitability funded by hero-line margin and faster Sportsyard conversion.",
+        kCustN:"Only reachable if women's and diaspora lanes both fire. Watch capacity: 20M+ pairs at Mochiko makes supply a non-issue.",
+        aC27:"0.9M", aC31:"6.8M", aA27:"\u20B92,650", aA31:"\u20B93,000", aR27:"21%", aR31:"46%", aG27:"52%", aG31:"56%", aM27:"25%", aM31:"12%", aF:"~\u20B9450 Cr through breakeven",
+        note:"Bull case: Cover Drive wins national academy trust, a roster athlete breaks out, and US, UK and Australia entries land. Supply is not the constraint; discipline is."
+      }
+    };
+
+    var revChart=null, ebChart=null;
+    var revCtx = document.getElementById("chartRev");
+    var ebCtx = document.getElementById("chartEbitda");
+
+    function buildRev(sc){
+      var d = SC[sc];
+      if(revChart) revChart.destroy();
+      revChart = new Chart(revCtx, {
+        type:"bar",
+        data:{ labels:YEARS, datasets:[
+          {label:"Cricket performance", data:d.cricket, backgroundColor:C.crimsonSoft, stack:"s", maxBarThickness:64},
+          {label:"Training", data:d.training, backgroundColor:C.greenSoft, stack:"s", maxBarThickness:64},
+          {label:"Lifestyle", data:d.lifestyle, backgroundColor:C.nightMuted, stack:"s", maxBarThickness:64},
+          {label:"Women's + Yoga", data:d.womens, backgroundColor:C.ochreSoft, stack:"s", maxBarThickness:64}
+        ]},
+        options:{
+          responsive:true, maintainAspectRatio:false,
+          plugins:{ legend:{position:"bottom", labels:{color:C.nightMuted, boxWidth:12, boxHeight:12, padding:16}},
+            tooltip:{callbacks:{label:function(c){ return c.dataset.label + ": \u20B9" + c.parsed.y.toLocaleString("en-IN") + " Cr"; }}}
+          },
+          scales:{
+            x:{stacked:true, grid:{display:false}, ticks:{color:C.nightMuted}},
+            y:{stacked:true, grid:{color:C.nightHair}, ticks:{color:C.nightMuted, callback:function(v){ return "\u20B9" + v.toLocaleString("en-IN"); }}, title:{display:true, text:"\u20B9 crore, retail value", color:C.nightMuted}}
+          }
+        }
+      });
+    }
+
+    function buildEb(sc){
+      if(ebChart) ebChart.destroy();
+      ebChart = new Chart(ebCtx, {
+        type:"line",
+        data:{ labels:YEARS, datasets:[
+          {label:"Bear", data:SC.bear.ebitda, borderColor:C.nightMuted, backgroundColor:"transparent", borderWidth:sc==="bear"?3.5:1.5, borderDash:sc==="bear"?[]:[5,5], pointRadius:sc==="bear"?4:2, tension:.35},
+          {label:"Base", data:SC.base.ebitda, borderColor:C.crimsonSoft, backgroundColor:"transparent", borderWidth:sc==="base"?3.5:1.5, borderDash:sc==="base"?[]:[5,5], pointRadius:sc==="base"?4:2, tension:.35},
+          {label:"Bull", data:SC.bull.ebitda, borderColor:C.greenSoft, backgroundColor:"transparent", borderWidth:sc==="bull"?3.5:1.5, borderDash:sc==="bull"?[]:[5,5], pointRadius:sc==="bull"?4:2, tension:.35}
+        ]},
+        options:{
+          responsive:true, maintainAspectRatio:false,
+          plugins:{ legend:{position:"bottom", labels:{color:C.nightMuted, boxWidth:12, boxHeight:12, padding:16}},
+            tooltip:{callbacks:{label:function(c){ return c.dataset.label + ": " + c.parsed.y + "%"; }}}
+          },
+          scales:{
+            x:{grid:{display:false}, ticks:{color:C.nightMuted}},
+            y:{grid:{color:C.nightHair}, ticks:{color:C.nightMuted, callback:function(v){ return v + "%"; }}}
+          }
+        }
+      });
+    }
+
+    function setScenario(sc){
+      var d = SC[sc];
+      var ids = {kRev:"kRev",kBE:"kBE",kCust:"kCust",kRevN:"kRevN",kBEN:"kBEN",kCustN:"kCustN",aC27:"aC27",aC31:"aC31",aA27:"aA27",aA31:"aA31",aR27:"aR27",aR31:"aR31",aG27:"aG27",aG31:"aG31",aM27:"aM27",aM31:"aM31",aF:"aF"};
+      Object.keys(ids).forEach(function(k){
+        var el = document.getElementById(ids[k]);
+        if(el && d[k] !== undefined) el.textContent = d[k];
+      });
+      var noteEl = document.getElementById("revNote");
+      if(noteEl) noteEl.textContent = d.note;
+      buildRev(sc); buildEb(sc);
+      document.querySelectorAll(".scenario button").forEach(function(b){
+        var on = b.getAttribute("data-sc") === sc;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+    }
+
+    if(revCtx && ebCtx){
+      setScenario("base");
+      document.querySelectorAll(".scenario button").forEach(function(b){
+        b.addEventListener("click", function(){ setScenario(b.getAttribute("data-sc")); });
+      });
+    }
+  }
+
+  /* ---------- marquee duplicate ---------- */
+  var mq = document.getElementById("mq");
+  if(mq){ mq.innerHTML = mq.innerHTML + mq.innerHTML; }
+})();
+</script>
+</body>
+</html>
